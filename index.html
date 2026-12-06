@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<!-- 声明文档类型为 HTML5 -->
+<html lang="zh-CN">
+  <!-- HTML 文档根元素，设置页面语言为简体中文 -->
+  <head>
+    <!-- 文档头部，包含元数据、标题和内部样式 -->
+    <!-- 设置字符编码为 UTF-8，确保中文正常显示 -->
+    <meta charset="UTF-8" />
+    <!-- 配置视口宽度，适配手机和平板等移动端设备 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 浏览器标签页显示的页面标题 -->
+    <title>CuillaUI</title>
+    <!-- 内部 CSS 样式表，定义页面所有视觉样式 -->
+    <style>
+      /* 重置所有元素的外边距、内边距，统一盒模型为 border-box */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* 设置页面基础字体、行高、文字颜色和背景色 */
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #1f2937;
+        background-color: #ffffff;
+      }
+
+      /* 顶部导航栏样式，固定在页面顶部 */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      /* 导航栏内部容器，限制最大宽度并实现左右布局 */
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* 左侧站点 Logo 样式 */
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #111827;
+        text-decoration: none;
+      }
+
+      /* 右侧导航链接列表，去掉列表点 */
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      /* 导航链接样式，设置颜色、无下划线和悬停过渡 */
+      .nav-links a {
+        color: #4b5563;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+      }
+
+      /* 导航链接鼠标悬停时的颜色变化 */
+      .nav-links a:hover {
+        color: #2563eb;
+      }
+
+      /* 主视觉英雄区，占据整个屏幕高度并居中显示内容 */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 1rem;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      }
+
+      /* 页面主标题，字号加大并加粗 */
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 1rem;
+        line-height: 1.1;
+      }
+
+      /* 页面副标题，设置最大宽度并居中 */
+      .hero p {
+        font-size: 1.25rem;
+        color: #6b7280;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+      }
+
+      /* 主要操作按钮样式 */
+      .btn-primary {
+        display: inline-block;
+        background: #2563eb;
+        color: #ffffff;
+        padding: 0.875rem 2rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.2s, transform 0.2s;
+      }
+
+      /* 按钮鼠标悬停时的背景色和位移效果 */
+      .btn-primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+      }
+
+      /* 功能特性展示区域，设置内边距和最大宽度 */
+      .features {
+        padding: 5rem 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* 区块标题样式，居中显示并设置底部间距 */
+      .section-title {
+        font-size: 2rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        color: #111827;
+      }
+
+      /* 使用 CSS Grid 实现响应式卡片网格布局 */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      /* 单个特性卡片样式 */
+      .feature-card {
+        padding: 2rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        background: #ffffff;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      /* 卡片鼠标悬停时的位移和阴影效果 */
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      /* 卡片内部标题样式 */
+      .feature-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+        color: #111827;
+      }
+
+      /* 卡片内部描述文字样式 */
+      .feature-card p {
+        color: #6b7280;
+        font-size: 0.95rem;
+      }
+
+      /* 页面底部页脚样式 */
+      footer {
+        padding: 3rem 1rem;
+        text-align: center;
+        color: #9ca3af;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      /* 小屏幕设备下的响应式调整，隐藏导航链接并缩小标题字号 */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <!-- 页面主体，包含所有可见内容 -->
+  <body>
+    <!-- 固定顶部导航栏 -->
+    <nav>
+      <!-- 导航栏内部布局容器 -->
+      <div class="nav-container">
+        <!-- 站点品牌 Logo，点击返回顶部 -->
+        <a href="#" class="logo">CuillaUI</a>
+        <!-- 导航链接列表 -->
+        <ul class="nav-links">
+          <li><a href="#home">首页</a></li>
+          <li><a href="#features">特性</a></li>
+          <li><a href="#about">关于</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 主视觉英雄区，设置 id 方便锚点跳转 -->
+    <header class="hero" id="home">
+      <!-- 页面最大标题 -->
+      <h1>CuillaUI</h1>
+      <!-- 页面简短介绍 -->
+      <p>基于 GitHub Pages 构建的个人站点，简洁、快速、免费托管。</p>
+      <!-- 指向特性区域的主操作按钮 -->
+      <a href="#features" class="btn-primary">查看特性</a>
+    </header>
+
+    <!-- 特性展示区域，设置 id 方便锚点跳转 -->
+    <section class="features" id="features">
+      <!-- 区块大标题 -->
+      <h2 class="section-title">核心特性</h2>
+      <!-- 特性卡片网格容器 -->
+      <div class="features-grid">
+        <!-- 第一张特性卡片 -->
+        <div class="feature-card">
+          <h3>零成本托管</h3>
+          <p>使用 GitHub Pages 免费发布静态网站，无需服务器。</p>
+        </div>
+        <!-- 第二张特性卡片 -->
+        <div class="feature-card">
+          <h3>全球 CDN 加速</h3>
+          <p>GitHub 自动分发到全球边缘节点，访问速度快。</p>
+        </div>
+        <!-- 第三张特性卡片 -->
+        <div class="feature-card">
+          <h3>自定义域名</h3>
+          <p>支持绑定自己的域名，并自动配置 HTTPS。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页面底部页脚，显示版权信息 -->
+    <footer>
+      <!-- 版权文本 -->
+      <p>&copy; 2026 CuillaUI. 保留所有权利。</p>
+    </footer>
+  </body>
+</html>
