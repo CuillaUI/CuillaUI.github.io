@@ -56,7 +56,7 @@
         color: #2563eb;
       }
       .hero {
-        height: 100vh;
+        min-height: 100vh;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -91,6 +91,52 @@
       .btn-primary:hover {
         background: #1d4ed8;
         transform: translateY(-2px);
+      }
+      /* GitHub 搜索框样式 */
+      .github-search {
+        margin-top: 2.5rem;
+        width: 100%;
+        max-width: 520px;
+      }
+      .github-search form {
+        display: flex;
+        gap: 0.5rem;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        padding: 0.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      .github-search input {
+        flex: 1;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        outline: none;
+      }
+      .github-search input:focus {
+        border-color: #2563eb;
+        ring: 2px solid #2563eb;
+      }
+      .github-search button {
+        padding: 0.75rem 1.25rem;
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .github-search button:hover {
+        background: #1d4ed8;
+      }
+      .github-search hint {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: #6b7280;
       }
       .features {
         padding: 5rem 1rem;
@@ -141,6 +187,13 @@
         .hero h1 {
           font-size: 2.5rem;
         }
+        .github-search form {
+          flex-direction: column;
+        }
+        .github-search input,
+        .github-search button {
+          width: 100%;
+        }
       }
     </style>
   </head>
@@ -161,9 +214,39 @@
       <img src="assets/dandelion-sleep-240.gif" alt="蒲公英动画" style="max-width:400px; width:100%; border-radius:1rem; margin:1rem 0; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
       <p>基于 GitHub Pages 构建的个人站点，简洁、快速、免费托管。</p>
       <a href="projects.html" class="btn-primary">查看项目</a>
+
+      <div class="github-search">
+        <form onsubmit="return searchGitHub(event)">
+          <input
+            type="text"
+            id="gh-search-input"
+            placeholder="搜索 GitHub 项目..."
+            autocomplete="off"
+          />
+          <button type="submit">搜索</button>
+        </form>
+        <span class="hint">回车搜索，在新标签页打开 GitHub 搜索结果</span>
+      </div>
     </header>
     <footer>
       <p>&copy; 2026 CuillaUI. 保留所有权利。</p>
     </footer>
+    <script>
+      function searchGitHub(event) {
+        event.preventDefault();
+        const input = document.getElementById('gh-search-input');
+        const query = input.value.trim();
+        if (!query) return false;
+        const url = 'https://github.com/search?q=' + encodeURIComponent(query) + '&type=repositories';
+        window.open(url, '_blank');
+        return false;
+      }
+      // 支持回车键提交
+      document.getElementById('gh-search-input').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+          searchGitHub(e);
+        }
+      });
+    </script>
   </body>
 </html>
