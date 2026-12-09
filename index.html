@@ -100,6 +100,12 @@
         background: #1d4ed8;
         transform: translateY(-2px);
       }
+      /* 并排按钮组样式 */
+      .btn-group {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+      }
       /* GitHub 搜索框样式 */
       .github-search {
         margin-top: 1.5rem;
@@ -219,8 +225,10 @@
     </nav>
     <header class="hero">
       <img src="assets/dandelion-sleep-240.gif" alt="蒲公英动画">
-      <a href="https://github.com/CuillaUI?tab=repositories" class="btn-primary" target="_blank" rel="noopener noreferrer">我的项目库</a>
-      <a href="https://github.com/CuillaUI?tab=stars" class="btn-primary" style="margin-left:0.75rem;background:#111827;" target="_blank" rel="noopener noreferrer">我的收藏库</a>
+      <div class="btn-group">
+        <a href="https://github.com/CuillaUI?tab=repositories" class="btn-primary" target="_blank" rel="noopener noreferrer">我的项目库</a>
+        <a href="https://github.com/CuillaUI?tab=stars" class="btn-primary" style="background:#111827;" target="_blank" rel="noopener noreferrer">我的收藏库</a>
+      </div>
 
       <div class="github-search">
         <form onsubmit="return searchGitHub(event)">
