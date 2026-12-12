@@ -1,0 +1,41 @@
+# GitHub Actions 工作流：每天早上汇总多平台热榜并发送邮件
+name: 全网热榜每日邮件
+
+# 触发方式：定时任务 + 手动触发
+on:
+  # 定时任务：每天 UTC 01:00（北京时间 09:00）自动运行
+  # 与 GitHub 上升榜邮件（UTC 00:00 / 北京 08:00）错开一小时
+  schedule:
+    - cron: '0 1 * * *'
+  # 允许在 Actions 页面手动点击运行，方便测试
+  workflow_dispatch:
+
+# 定义工作流要执行的任务
+jobs:
+  # 任务名称：汇总多平台热榜并发送邮件
+  send-multi-hot-mail:
+    # 运行在 GitHub 托管的最新 Ubuntu 环境
+    runs-on: ubuntu-latest
+    # 任务的步骤列表
+    steps:
+      # 步骤 1：检出仓库代码
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      # 步骤 2：安装 Node.js 运行环境
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 步骤 3：安装 nodemailer 依赖
+      - name: 安装依赖
+        run: npm install nodemailer --no-audit --no-fund
+
+      # 步骤 4：执行脚本，邮箱凭据从 Secrets 注入
+      - name: 汇总热榜并发送邮件
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }} # 发件人邮箱
+          MAIL_PASS: ${{ secrets.MAIL_PASS }} # QQ 邮箱授权码
+          MAIL_TO: ${{ secrets.MAIL_TO }} # 收件人邮箱
+        run: node multi-hot-mail.js
