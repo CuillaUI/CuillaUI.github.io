@@ -12,7 +12,8 @@ const PLATFORMS = [
   { id: 'juejin', name: '掘金热门' }, // 掘金
   { id: '36kr', name: '36氪热点' }, // 36氪
   { id: 'kuaishou', name: '快手热榜' }, // 快手
-  { id: 'weread', name: '微信读书' } // 微信读书
+  { id: 'weread', name: '微信读书' }, // 微信读书
+  { id: 'guba', name: '东财股吧热帖' } // 东财股吧（HTML抓取）
 ];
 // 每个平台取前 N 条
 const TOP_N = 10;
@@ -70,7 +71,19 @@ async function getLatestDate(platformId) {
 
 // 读取某个平台指定日期的榜单 JSON
 async function fetchHotList(platformId, date) {
-  // 通过 jsDelivr CDN 直读文件内容（比 raw.githubusercontent 稳定）
+  // 股吧是 HTML 页面抓取，走专用分支
+  if (platformId === 'guba') {
+    // 请求上证指数股吧热帖列表页（服务端渲染，标题在 HTML 里）
+    const url = 'https://guba.eastmoney.com/list,zssh000001.html';
+    const html = await httpGet(url); // 获取原始 HTML（httpGet 返回原始字符串）
+    // 用正则提取所有帖子链接，格式 <a data-postid="xxx" href="/news,zssh000001,xxx.html">标题</a>
+    const re = /<a data-postid="\d+" data-posttype="\d+" href="\/news,zssh000001,\d+\.html">([^<]+)<\/a>/g;
+    const items = []; // 存放提取的帖子
+    let m; // 保存匹配结果
+    while ((m = re.exec(html)) !== null) items.push({ title: m[1], url: 'https://guba.eastmoney.com/news,zssh000001,' + m[0].match(/\d+/)[0] + '.html' });
+    return items; // 返回帖子数组
+  }
+  // 其他平台通过 jsDelivr CDN 直读 JSON 文件
   const url = `https://cdn.jsdelivr.net/gh/${SOURCE_REPO}@main/raw/${platformId}/${date}.json`;
   const data = await httpGet(url); // 请求文件
   return JSON.parse(data); // 解析为数组
@@ -89,17 +102,18 @@ async function main() {
   // 遍历每个平台
   for (const p of PLATFORMS) {
     try {
-      const date = await getLatestDate(p.id); // 取最新日期
-      if (!date) throw new Error('无数据文件'); // 没有数据则跳过
+      // 股吧是实时抓取，没有存档日期；其他平台先取最新日期
+      const date = p.id === 'guba' ? null : await getLatestDate(p.id);
+      if (p.id !== 'guba' && !date) throw new Error('无数据文件'); // 非股吧且无数据则跳过
       const items = await fetchHotList(p.id, date); // 读取榜单
       // 生成该平台的文本段落：标题 + 前 N 条
       const lines = items.slice(0, TOP_N).map((item, i) =>
         `${i + 1}. ${item.title}\n   ${item.url}` // 序号、标题、链接
       ).join('\n');
       // 加入邮件正文片段，标注数据日期
-      sections.push(`【${p.name}】数据日期：${date}\n${lines}`); // 段落
+      sections.push(`【${p.name}】${date ? '数据日期：' + date : '实时抓取'}\n${lines}`); // 段落
       successCount++; // 成功计数加一
-      console.log(`✓ ${p.name}：${items.length} 条（${date}）`); // 日志
+      console.log(`✓ ${p.name}：${items.length} 条（${date || '实时'}）`); // 日志
     } catch (err) {
       // 单个平台失败不影响整体
       console.log(`✗ ${p.name}：${err.message}`); // 错误日志
