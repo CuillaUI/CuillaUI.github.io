@@ -1,0 +1,24 @@
+# GitHub Actions 工作流：每 12 分钟访问一次 enzonic 免费服务器上的机器人，保持它不休眠
+# 背景：enzonic 免费层约 15 分钟无访问就休眠，定时器会停；有了这个 ping，机器人全天醒着，
+# 每日 9 点的上升榜日报就能准点发出（机器人唤醒后也会自动补发当天日报，双保险）
+name: 机器人 Keep-Alive
+
+# 触发方式：定时任务 + 手动触发
+on:
+  # 定时任务：每 12 分钟触发一次（cron 表达式用 UTC，但"每隔 N 分钟"与时区无关）
+  schedule:
+    - cron: '*/12 * * * *'
+  # 允许在 Actions 页面手动点击运行，方便测试
+  workflow_dispatch:
+
+# 定义工作流要执行的任务
+jobs:
+  # 任务名称：ping 机器人首页
+  ping:
+    # 运行在 GitHub 托管的最新 Ubuntu 环境
+    runs-on: ubuntu-latest
+    # 任务的步骤列表
+    steps:
+      # 步骤 1：访问机器人首页，唤醒服务器并触发日报检查（带超时，避免任务卡住）
+      - name: 访问机器人首页
+        run: curl -s -o /dev/null --max-time 30 http://fr30.enzonic.com:26490/
