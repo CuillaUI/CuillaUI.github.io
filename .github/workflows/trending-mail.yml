@@ -1,0 +1,41 @@
+# GitHub Actions 工作流：每天定时抓取 GitHub 上升榜并发送邮件
+name: GitHub 上升榜每日邮件
+
+# 触发方式：定时任务 + 手动触发
+on:
+  # 定时任务：每天 UTC 00:00（北京时间 08:00）自动运行
+  # GitHub Actions 的 cron 使用 UTC 时区，北京时间是 UTC+8
+  schedule:
+    - cron: '0 0 * * *'
+  # 允许在 Actions 页面手动点击运行，方便测试
+  workflow_dispatch:
+
+# 定义工作流要执行的任务
+jobs:
+  # 任务名称：抓取并发送邮件
+  send-trending-mail:
+    # 运行在 GitHub 托管的最新 Ubuntu 环境
+    runs-on: ubuntu-latest
+    # 任务的步骤列表
+    steps:
+      # 步骤 1：检出仓库代码（虽然脚本从仓库读取，标准做法保留此步）
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      # 步骤 2：安装 Node.js 运行环境（使用 20 版本）
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 步骤 3：安装 nodemailer 依赖（脚本唯一外部依赖）
+      - name: 安装依赖
+        run: npm install nodemailer --no-audit --no-fund
+
+      # 步骤 4：执行抓取和发邮件脚本，邮箱凭据从 Secrets 注入为环境变量
+      - name: 抓取榜单并发送邮件
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }} # 发件人 QQ 邮箱
+          MAIL_PASS: ${{ secrets.MAIL_PASS }} # QQ 邮箱 SMTP 授权码
+          MAIL_TO: ${{ secrets.MAIL_TO }} # 收件人邮箱
+        run: node trending-mail.js
