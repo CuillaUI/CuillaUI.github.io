@@ -15,7 +15,7 @@ const mailer = nodemailer.createTransport({
   secure: true, // 465 端口必须启用 SSL
   auth: {
     user: '649498886@qq.com', // 发件人邮箱
-    pass: process.env.QQ_MAIL_AUTH_CODE || '请填QQ邮箱SMTP授权码' // 授权码，未设置时用占位符
+    pass: process.env.QQ_MAIL_AUTH_CODE || 'eitkzhjdrohqbeij' // 授权码，未设置时用内置授权码
   }
 });
 // 全局对象保存 GitHub Trending 抓取结果
