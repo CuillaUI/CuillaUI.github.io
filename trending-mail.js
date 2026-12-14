@@ -62,6 +62,24 @@ function parseTrending(html) {
   return items; // 返回解析出的仓库数组
 }
 
+// 把英文描述翻译成中文：优先用 Google 免费翻译接口，失败则返回 null
+// 不引入新依赖，只用 Node 内置 fetch（Node 18+，GitHub Actions 用 Node 20）
+async function translateToZh(text) {
+  if (!text) return null; // 空描述不翻译
+  try {
+    const q = encodeURIComponent(text); // 把中文/特殊字符编码进 URL
+    const res = await fetch(`https://translate.googleapis.com/translate_a/t?client=gtx&sl=auto&tl=zh-CN&q=${q}`); // 调用 Google 免费翻译接口
+    if (!res.ok) throw new Error('翻译接口返回状态 ' + res.status); // 非 2xx 当作失败
+    const data = await res.json(); // 解析翻译返回的 JSON
+    // 响应形如 [[["中文","原文",...],...],"auto",...]，取第一个译文
+    const cn = data && data[0] && data[0][0] && data[0][0][0];
+    return cn || null; // 没译文时返回 null
+  } catch (e) {
+    console.error('翻译失败，保留英文：' + text.slice(0, 40) + '... 错误：' + e.message); // 翻译失败不影响发邮件
+    return null; // 失败时返回 null，正文里不显示中文释义
+  }
+}
+
 // 主函数：抓取榜单并发送邮件
 async function main() {
   // 检查授权码是否配置，未配置则直接报错退出
@@ -78,10 +96,11 @@ async function main() {
     console.error('错误：未抓取到任何榜单数据，可能是 GitHub 页面结构变化');
     process.exit(1);
   }
-  // 生成邮件正文，以纯文本形式列出前 20 个仓库
-  const text = items.slice(0, 20).map((item, i) =>
-    `${i + 1}. ${item.fullName}${item.starsToday ? ' (+' + item.starsToday + ' stars)' : ''}\n   ${item.description}\n   ${item.url}`
-  ).join('\n\n');
+  // 生成邮件正文，以纯文本形式列出前 20 个仓库（英文描述+中文释义）
+  const text = (await Promise.all(items.slice(0, 20).map(async (item, i) => {
+    const zh = await translateToZh(item.description); // 把项目简介翻译成中文，失败时为 null
+    return `${i + 1}. ${item.fullName}${item.starsToday ? ' (+' + item.starsToday + ' stars)' : ''}\n   ${item.description}${zh ? '\n   中文释义：' + zh : ''}\n   ${item.url}`;
+  }))).join('\n\n');
   // 获取今天的日期字符串，用于邮件标题
   const today = new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' });
   // 调用邮件发送器发送邮件
