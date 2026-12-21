@@ -1,0 +1,29 @@
+# GitHub Actions 工作流：每 12 小时抓取 clash.yaml 代理配置并发送邮件
+name: Clash 配置每 12 小时邮件
+
+on:
+  schedule:
+    - cron: '0 9,21 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-proxy-mail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 安装依赖
+        run: npm install nodemailer --no-audit --no-fund
+
+      - name: 抓取 clash 配置并发送邮件
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: node proxy-mail.js
