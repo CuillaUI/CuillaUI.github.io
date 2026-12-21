@@ -20,13 +20,9 @@
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#0e1014' : '#f4f5f7');
-    // 同步所有主题切换按钮的选中态
-    var btns = document.querySelectorAll('[data-theme-choice]');
-    for (var i = 0; i < btns.length; i++) {
-      var on = btns[i].getAttribute('data-theme-choice') === choice;
-      btns[i].classList.toggle('active', on);
-      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
-    }
+    // 同步主题下拉框的选中值（按钮绑定已移除，改为单一 select）
+    var sel = document.getElementById('theme-select');
+    if (sel) sel.value = choice;
   }
   function chooseTheme(next) {
     try {
@@ -116,10 +112,9 @@
     }
   }
   function bindThemeButtons() {
-    var btns = document.querySelectorAll('[data-theme-choice]');
-    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { chooseTheme(this.getAttribute('data-theme-choice')); });
-    var cyc = document.querySelectorAll('[data-theme-cycle]');
-    for (var j = 0; j < cyc.length; j++) cyc[j].addEventListener('click', cycleTheme);
+    // 主题改为下拉框选择：change 时套用，applyTheme 会同步 select 值
+    var sel = document.getElementById('theme-select');
+    if (sel) sel.addEventListener('change', function () { chooseTheme(this.value); });
   }
   function bindPaletteButtons() {
     var btns = document.querySelectorAll('[data-palette-open]');

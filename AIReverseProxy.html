@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f5f7" />
+  <title>AIReverseProxy · CuillaUI 项目</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sindresorhus/github-markdown-css@main/github-markdown-light.css" />
+  <link rel="stylesheet" href="assets/vinote-theme.css" />
+  <style>
+/* 项目详情页：README 正文容器 */
+.readme-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:8px; }
+.readme-head h1 { margin:0; }
+.readme-sub { color:var(--ink-2); font-size:15px; margin:0 0 20px; max-width:760px; }
+.readme-actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 28px; }
+.readme-body { max-width:980px; }
+.readme-frame { background:var(--card); border:1px solid var(--line); border-radius:var(--radius-card);
+  box-shadow:var(--shadow-card); padding:clamp(18px,3vw,34px); overflow-x:auto; }
+.readme-frame .markdown-body { background:transparent; color:var(--ink); font-size:14.5px; line-height:1.65; }
+.readme-frame .markdown-body img { max-width:100%; height:auto; }
+.readme-frame .markdown-body table { display:block; width:max-content; max-width:100%; overflow:auto; }
+.readme-frame .markdown-body a { color:var(--brand); }
+.readme-frame .markdown-body h1,.readme-frame .markdown-body h2 { border-bottom:1px solid var(--line); padding-bottom:.3em; }
+.readme-frame .markdown-body pre { background:var(--paper-2); border-radius:12px; padding:14px 16px; overflow:auto; }
+.readme-frame .markdown-body code { font-family:var(--font-mono); }
+/* markdown-body 自带浅色文字色，深色主题下需要反转 */
+:root[data-theme="dark"] .readme-frame .markdown-body { color:var(--ink); }
+:root[data-theme="dark"] .readme-frame .markdown-body table tr { background:transparent; border-color:var(--line); }
+:root[data-theme="dark"] .readme-frame .markdown-body table th,
+:root[data-theme="dark"] .readme-frame .markdown-body table td { border-color:var(--line); }
+</style>
+</head>
+<body data-page="project-AIReverseProxy">
+  <div class="ambient" aria-hidden="true"><div class="ambient-blob ambient-a"></div><div class="ambient-blob ambient-b"></div><div class="ambient-blob ambient-c"></div></div>
+  <!-- 后台管理入口：固定在页面右上角 -->
+  <a class="admin-link" href="https://github.com/CuillaUI/CuillaUI.github.io/settings/pages" target="_blank" rel="noopener noreferrer" title="后台管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>后台管理</a>
+  <div class="app-shell">
+    <main class="main">
+      <div class="page">
+        <div class="eyebrow hue-pages">Project · 项目详情</div>
+        <div class="readme-head">
+          <h1 class="display page-title text-spectrum" style="font-size:clamp(30px,4vw,44px);background:linear-gradient(100deg,var(--hue,var(--brand)),#b8669a,var(--hue,var(--brand)));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">AIReverseProxy</h1>
+          <span class="chip hue-pages">Go / Rust</span><span class="chip">★ 0</span>
+        </div>
+        <p class="readme-sub">把网页版大模型与本机/第三方模型网关统一包装成 OpenAI 兼容 API 的本地网关。 · 话题：api-gateway · openai-compatible · cdp</p>
+        <div class="readme-actions">
+          <a href="https://github.com/CuillaUI/AIReverseProxy" class="btn btn-primary" target="_blank" rel="noopener noreferrer">前往真实公开仓库 →</a>
+          <a href="projects.html" class="btn btn-ink">← 返回项目列表</a>
+        </div>
+        <div class="readme-body">
+          <div class="section-label">说明文件 · README.md</div>
+          <div class="readme-frame markdown-body"><div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><markdown-accessiblity-table><table>
+  <tbody>
+  <tr>
+    <th>version</th>
+    <td>1.91.1</td>
+  </tr>
+  <tr>
+    <th>display_name</th>
+    <td>AIReverseProxy 项目</td>
+  </tr>
+  <tr>
+    <th>display_name_en</th>
+    <td>AIReverseProxy Project</td>
+  </tr>
+  <tr>
+    <th>description_zh</th>
+    <td>网页版大模型 OpenAI 兼容 API 网关，在同一控制台汇聚多个本机/第三方模型来源，支持桥接、注册到 DeepSeek Harness 与 WorkBuddy。通过 CDP 复用浏览器登录态，把 DeepSeek、通义千问、豆包、ChatGPT、腾讯 AI Studio、Kimi、Z.ai 等统一暴露为本地 OpenAI 端点。</td>
+  </tr>
+  <tr>
+    <th>description_en</th>
+    <td>Local OpenAI-compatible API gateway console aggregating multiple local and third-party model sources, supports bridging and registration to DeepSeek Harness and WorkBuddy. Reuses browser login state via CDP to expose DeepSeek, Qwen, Doubao, ChatGPT, Tencent AI Studio, Kimi, Z.ai etc. as a local OpenAI endpoint.</td>
+  </tr>
+  <tr>
+    <th>author</th>
+    <td>CuillaUI</td>
+  </tr>
+  <tr>
+    <th>homepage</th>
+    <td><a href="https://cuillaui.github.io/" rel="nofollow">https://cuillaui.github.io/</a></td>
+  </tr>
+  </tbody>
+</table></markdown-accessiblity-table>
+
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">AIReverseProxy</h1><a id="user-content-aireverseproxy" class="anchor" aria-label="Permalink: AIReverseProxy" href="#aireverseproxy"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>version: 0.88</li>
+<li>display_name: AIReverseProxy 项目</li>
+<li>display_name_en: AIReverseProxy Project</li>
+<li>description_zh: 网页版大模型 OpenAI 兼容 API 网关，在同一控制台汇聚多个本机/第三方模型来源，支持桥接、注册到 DeepSeek Harness 与 WorkBuddy</li>
+<li>description_en: Local OpenAI-compatible API gateway console that aggregates multiple local and third-party model sources, supports bridging and registration to DeepSeek Harness and WorkBuddy</li>
+</ul>
+<p dir="auto">把网页版大模型包装成本地 <strong>OpenAI 兼容 API</strong> 的网关，并在同一个控制台里汇聚多个本机模型来源。</p>
+<p dir="auto">不需要官方 API Key：网关通过 CDP 复用你在浏览器里的登录态，把 DeepSeek、通义千问、豆包、ChatGPT、腾讯 AI Studio、Kimi、Z.ai 以及扫描生成的第三方聊天站，统一暴露成 <code>http://127.0.0.1:6788/v1/chat/completions</code>。</p>
+<p dir="auto"><strong>当前版本 <code>0.91</code></strong> · Rust + axum · Node CDP 驱动 · Electron 控制台 · MIT · <a href="https://github.com/CuillaUI/AIReverseProxy">CuillaUI/AIReverseProxy</a></p>
+<blockquote>
+<p dir="auto">网页 DOM 改版会导致驱动失效，这是复用登录态方案的固有代价；项目提供选择器热加载、自适应修复与站点扫描来把维护成本压到最低。</p>
+</blockquote>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">1. 它解决什么问题</h2><a id="user-content-1-它解决什么问题" class="anchor" aria-label="Permalink: 1. 它解决什么问题" href="#1-它解决什么问题"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>本项目做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有网页版账号，没有官方 API Key</td>
+<td>复用浏览器登录态，直接给本地工具一个 OpenAI 端点</td>
+</tr>
+<tr>
+<td>多个 Agent 客户端（opencode / WorkBuddy / DeepSeek Harness / Claude Code）要接不同来源</td>
+<td>统一 <code>/v1/models</code> + <code>/v1/chat/completions</code>，模型名前缀路由</td>
+</tr>
+<tr>
+<td>手上有若干额度池、Key 池、本地模型网关</td>
+<td>五个桥接板块一键启停、诊断、注册到宿主，外部网关源码零改动</td>
+</tr>
+<tr>
+<td>站点改版、选择器失效</td>
+<td>扫描器自动学习 DOM，规则库 + 手工覆盖 + 自适应修复三层兜底</td>
+</tr>
+<tr>
+<td>只想在本机用，不想暴露服务</td>
+<td>默认只监听 <code>127.0.0.1</code>，可选 <code>ApiKey</code>、每 IP 限流、请求体上限</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">2. 核心亮点</h2><a id="user-content-2-核心亮点" class="anchor" aria-label="Permalink: 2. 核心亮点" href="#2-核心亮点"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>OpenAI 协议完整度</strong>：<code>GET /v1/models</code>、<code>POST /v1/chat/completions</code>（非流式 + SSE 流式）、<code>tools</code> 转 <code>tool_calls</code>、<code>usage</code> 近似估算、<code>image_url</code> 多模态注入</li>
+<li><strong>真流式</strong>：无工具时网页生成增量实时推 SSE，控制台逐字渲染；有工具时退回假流式以保证工具块完整</li>
+<li><strong>多站点故障转移</strong>：<code>FallbackSites</code> 备用链，额度耗尽或驱动不可用时自动切换</li>
+<li><strong>五板块控制台</strong>：网关控制 / 天翼池 / WorkBuddy 池 / 本地模型 / 对话，底部玻璃停靠栏与液态选中指示器</li>
+<li><strong>桥接即插即用</strong>：<code>relaylib/register_engine.py</code> 从各网关 <code>/v1/models</code> 拉目录，按前缀幂等注册到 DeepSeek Harness 与 WorkBuddy，写前自动镜像备份、卸载只删自己前缀</li>
+<li><strong>可观测</strong>：<code>/metrics</code>（Prometheus）、<code>/queue</code>（在途/排队/并发）、<code>/status</code>、<code>/health</code>、按日滚动日志、脱敏审计</li>
+<li><strong>热更新</strong>：<code>POST /config</code> 即时生效超时/鉴权/限流/缓存/流式等字段；<code>POST /selectors/reload</code> 无需重启浏览器</li>
+<li><strong>零第三方依赖的驱动层</strong>：<code>cjs/</code> 只用 Node 内置模块 + CDP WebSocket，便携包自带 Electron 运行时，不必另装 Node</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">3. 整体架构</h2><a id="user-content-3-整体架构" class="anchor" aria-label="Permalink: 3. 整体架构" href="#3-整体架构"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="OpenAI 客户端（opencode / curl / 本项目的控制台）
+        │  HTTP + OpenAI 协议
+        ▼
+AIReverseProxy.exe（Rust + axum）        默认 127.0.0.1:6788
+        │  stdin/stdout，行 JSON-RPC
+        ▼
+cjs/&lt;site&gt;-driver.cjs（Node，无第三方依赖）
+        │  CDP over WebSocket
+        ▼
+Edge / Chrome ──DOM──▶ 各个网页版聊天站
+
+控制台主进程（Electron）──IPC──▶ 五个桥接板块
+        │  各自本机端口 + 模型前缀
+        ▼
+天翼 / WorkBuddy / Strata / Maya
+        │  relaylib 注册引擎
+        ▼
+DeepSeek Harness · WorkBuddy 的模型选择器"><pre lang="text" class="notranslate"><code>OpenAI 客户端（opencode / curl / 本项目的控制台）
+        │  HTTP + OpenAI 协议
+        ▼
+AIReverseProxy.exe（Rust + axum）        默认 127.0.0.1:6788
+        │  stdin/stdout，行 JSON-RPC
+        ▼
+cjs/&lt;site&gt;-driver.cjs（Node，无第三方依赖）
+        │  CDP over WebSocket
+        ▼
+Edge / Chrome ──DOM──▶ 各个网页版聊天站
+
+控制台主进程（Electron）──IPC──▶ 五个桥接板块
+        │  各自本机端口 + 模型前缀
+        ▼
+天翼 / WorkBuddy / Strata / Maya
+        │  relaylib 注册引擎
+        ▼
+DeepSeek Harness · WorkBuddy 的模型选择器
+</code></pre></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>位置</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust 网关</td>
+<td><code>src/</code></td>
+<td>HTTP API、进程管理、配置、历史、额度、缓存、限流、指标、站点管理</td>
+</tr>
+<tr>
+<td>Node 驱动</td>
+<td><code>cjs/</code></td>
+<td>控制浏览器、填消息、取回复、切模型、注入附件</td>
+</tr>
+<tr>
+<td>站点配置</td>
+<td><code>cjs/sites/*.cjs</code></td>
+<td>每个站点的 DOM 选择器与操作表达式</td>
+</tr>
+<tr>
+<td>扫描产物</td>
+<td><code>cjs/sites/*.scan.json</code></td>
+<td>扫描原始数据、模型清单与自验证结果</td>
+</tr>
+<tr>
+<td>规则库</td>
+<td><code>config/site-adapters.json</code></td>
+<td>机器可读的精确规则 + 通用富文本规则</td>
+</tr>
+<tr>
+<td>手工覆盖</td>
+<td><code>config/site-overrides.json</code></td>
+<td>用户维护的选择器，优先级最高</td>
+</tr>
+<tr>
+<td>图形界面</td>
+<td><code>electron-ui/</code></td>
+<td>网关控制、五个桥接板块、对话、扫描、搜索、配置、历史、日志、额度</td>
+</tr>
+<tr>
+<td>扫描器</td>
+<td><code>tools/scan-site.cjs</code></td>
+<td>打开站点、校准、学习选择器、探测模型、端到端自验证</td>
+</tr>
+<tr>
+<td>DOM 诊断</td>
+<td><code>tools/probe-site.cjs</code></td>
+<td>只读表达式探测真实 DOM 结构</td>
+</tr>
+<tr>
+<td>通用注册引擎</td>
+<td><code>relaylib/register_engine.py</code></td>
+<td>多网关目录拉取、白名单过滤、幂等合并、写前镜像备份</td>
+</tr>
+<tr>
+<td>打包与版本</td>
+<td><code>tools/</code></td>
+<td>便携 zip、版本递增、EXE 图标、桌面启动器</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">4. 桥接矩阵</h2><a id="user-content-4-桥接矩阵" class="anchor" aria-label="Permalink: 4. 桥接矩阵" href="#4-桥接矩阵"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">所有桥接都只监听本机回环，外部网关项目保持独立、git 干净可随时拉取更新。</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>板块</th>
+<th>模块目录</th>
+<th>监听端口</th>
+<th>模型前缀</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>天翼池</td>
+<td><code>tianyi/</code></td>
+<td>17900</td>
+<td><code>TIANYI_</code></td>
+<td>天翼 AI 开放平台 <code>sk-</code> Key 池：轮询/最少使用/最久未用调度、失败换 Key 与冷却、自动停用</td>
+</tr>
+<tr>
+<td>WorkBuddy 池</td>
+<td><code>workbuddy/</code></td>
+<td>7864</td>
+<td><code>WB2API_</code></td>
+<td>腾讯 CodeBuddy 多账号网关（Go 单文件）：OAuth 登录、账号轮转、429/402/404 分级冷却、会话粘性、内置运维面板、定时签到</td>
+</tr>
+<tr>
+<td>本地模型</td>
+<td><code>localmodels/</code></td>
+<td>47831 / 8080</td>
+<td><code>STRATA_</code> / <code>MAYA_</code></td>
+<td>统一管理 Strata 与 Maya 两个本机无密钥网关；三态状态：<code>离线</code> / <code>服务在跑·未加载模型</code> / <code>在线·模型 N</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><strong>连接信息</strong>：每个桥接板块顶部都有「连接信息」卡片，展示 Base URL、API Key 与模型前缀，支持逐项复制与一键复制全部。密钥在运行时由主进程从本机 <code>config.json</code> 读取，公开仓库不含任何真实密钥。</p>
+<p dir="auto"><strong>配置模板</strong>：各模块提供 <code>config.example.json</code> 脱敏模板；复制为 <code>config.json</code> 后按本机环境填写即可。真实 <code>config.json</code>、账号池、Key 池、日志、缓存目录与备份快照全部由 <code>.gitignore</code> 排除。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">5. 能力与边界</h2><a id="user-content-5-能力与边界" class="anchor" aria-label="Permalink: 5. 能力与边界" href="#5-能力与边界"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">支持：</p>
+<ul dir="auto">
+<li><code>GET /v1/models</code>、<code>POST /v1/chat/completions</code>，非流式与 SSE 流式</li>
+<li><code>tools</code> 参数转提示词让网页输出 <code>tool_call</code>，再解析成 OpenAI <code>tool_calls</code></li>
+<li>多站点故障转移、响应缓存、<code>usage</code> 启发式估算、多模态图片输入</li>
+<li>多站点驱动、多浏览器 profile、会话历史列表/查看/下载、<code>reset</code> 时自动补历史摘要</li>
+<li>额度探测与自动续接、站点扫描、网络搜索、一键添加/删除站点</li>
+<li>选择器热加载（<code>POST /selectors/reload</code>）与自适应修复（<code>POST /selectors/repair</code>）</li>
+<li>配置热更新（<code>POST /config</code>）、<code>ApiKey</code> 鉴权、每 IP 限流、请求体上限</li>
+<li>运行指标（<code>GET /metrics</code>）、队列状态（<code>GET /queue</code>）、驱动 watchdog</li>
+<li>控制台对话模型下拉框自动合并主网关与全部已启用桥接模型，按前缀路由到对应本机网关</li>
+<li>Anthropic 兼容转换（<code>anthropic_adapter.py</code>）与只读诊断脚本（<code>doctor.py</code>）</li>
+</ul>
+<p dir="auto">限制：</p>
+<ul dir="auto">
+<li>依赖网页 DOM，站点改版可能导致驱动失效（扫描/规则库/自适应修复可缓解）</li>
+<li>默认 <code>MaxConcurrent = 1</code>，网页端适合串行</li>
+<li>有工具调用时流式退回假流式</li>
+<li><code>usage</code> 为启发式近似值，网页版拿不到精确 token 统计</li>
+<li>默认只把当前请求发给网页版，历史由网页端保留</li>
+<li>真流式不做流中故障转移，切换发生在请求开始前的额度预检阶段</li>
+<li>多模态图片注入依赖站点存在 <code>input[type=file]</code> 附件通道</li>
+<li>Strata 外壳端口 47831 与模型引擎 8080 分离，引擎与 Maya 的 8080 重叠，两者需错开使用</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">6. 环境要求</h2><a id="user-content-6-环境要求" class="anchor" aria-label="Permalink: 6. 环境要求" href="#6-环境要求"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Windows（开发与测试环境）；macOS / Linux 理论支持但未验证</li>
+<li>Chrome 或 Edge，可自动探测，也可在配置里指定 <code>ChromePath</code></li>
+<li>Node.js 18+：仅源码运行/二次开发需要；便携包自带 Electron，会自动用它内置的 Node</li>
+<li>Rust 工具链：仅自行编译网关时需要</li>
+<li>Python 3.9+ 与 PyYAML：仅天翼 / 注册引擎等桥接模块需要</li>
+<li>Go 工具链：仅重新编译 WorkBuddy 池网关时需要</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">7. 快速开始</h2><a id="user-content-7-快速开始" class="anchor" aria-label="Permalink: 7. 快速开始" href="#7-快速开始"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">方式一：图形界面</h3><a id="user-content-方式一图形界面" class="anchor" aria-label="Permalink: 方式一：图形界面" href="#方式一图形界面"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-batchfile notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="electron-ui\start-ui.bat"><pre>electron-ui\start-ui.bat</pre></div>
+<p dir="auto">桌面启动文件为 <code>%USERPROFILE%\Desktop\AIReverseProxy 控制台.bat</code>，双击即可打开控制台。</p>
+<p dir="auto">打开后：</p>
+<ol dir="auto">
+<li>选择站点，点 <strong>登录</strong>：登录会同时启动网关（退出软件时网关自动停止）</li>
+<li>在弹出的浏览器中用手机验证码或微信扫码登录，登录状态自动保存在本机 profile</li>
+<li>登录成功后停留在当前页面，不会自动跳转</li>
+<li>下次点 <strong>登录</strong> 时若已有保存状态，会直接刷新模型</li>
+<li>手动点 <strong>对话</strong> 标签后输入消息，Enter 发送，Shift+Enter 换行</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">方式二：命令行</h3><a id="user-content-方式二命令行" class="anchor" aria-label="Permalink: 方式二：命令行" href="#方式二命令行"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="AIReverseProxy.exe run
+AIReverseProxy.exe run --no-open"><pre><span class="pl-c1">AIReverseProxy.exe</span> run
+<span class="pl-c1">AIReverseProxy.exe</span> run <span class="pl-k">--</span>no<span class="pl-k">-</span>open</pre></div>
+<p dir="auto"><code>run --no-open</code> 不自动打开 <code>/control</code> 和 <code>/guide</code>，供图形界面后台启动使用。无子命令等价于 <code>run</code>，双击 exe 仍会打开引导页。</p>
+<p dir="auto">首次登录与验证：</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="curl.exe &quot;http://127.0.0.1:6788/login?site=deepseek&amp;profile=default&amp;wait=300&quot;
+curl.exe http://127.0.0.1:6788/v1/models
+curl.exe http://127.0.0.1:6788/status"><pre><span class="pl-c1">curl.exe</span> <span class="pl-s"><span class="pl-pds">"</span>http://127.0.0.1:6788/login?site=deepseek&amp;profile=default&amp;wait=300<span class="pl-pds">"</span></span>
+<span class="pl-c1">curl.exe</span> http:<span class="pl-k">//</span><span class="pl-c1">127.0</span>.<span class="pl-c1">0.1</span>:<span class="pl-c1">6788</span><span class="pl-k">/</span>v1<span class="pl-k">/</span>models
+<span class="pl-c1">curl.exe</span> http:<span class="pl-k">//</span><span class="pl-c1">127.0</span>.<span class="pl-c1">0.1</span>:<span class="pl-c1">6788</span><span class="pl-k">/</span>status</pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">接入任意 OpenAI 客户端</h3><a id="user-content-接入任意-openai-客户端" class="anchor" aria-label="Permalink: 接入任意 OpenAI 客户端" href="#接入任意-openai-客户端"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-json-comments notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{
+  &quot;provider&quot;: {
+    &quot;aireverseproxy&quot;: {
+      &quot;name&quot;: &quot;AIReverseProxy (本地网页网关)&quot;,
+      &quot;npm&quot;: &quot;@ai-sdk/openai-compatible&quot;,
+      &quot;options&quot;: {
+        &quot;baseURL&quot;: &quot;http://127.0.0.1:6788/v1&quot;,
+        &quot;apiKey&quot;: &quot;sk-local-placeholder&quot;
+      },
+      &quot;models&quot;: {
+        &quot;deepseek-chat&quot;: { &quot;name&quot;: &quot;DeepSeek 快速&quot;, &quot;tool_call&quot;: true },
+        &quot;deepseek-reasoner&quot;: { &quot;name&quot;: &quot;DeepSeek 专家&quot;, &quot;tool_call&quot;: true }
+      }
+    }
+  }
+}"><pre>{
+  <span class="pl-ent">"provider"</span>: {
+    <span class="pl-ent">"aireverseproxy"</span>: {
+      <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>AIReverseProxy (本地网页网关)<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"npm"</span>: <span class="pl-s"><span class="pl-pds">"</span>@ai-sdk/openai-compatible<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"options"</span>: {
+        <span class="pl-ent">"baseURL"</span>: <span class="pl-s"><span class="pl-pds">"</span>http://127.0.0.1:6788/v1<span class="pl-pds">"</span></span>,
+        <span class="pl-ent">"apiKey"</span>: <span class="pl-s"><span class="pl-pds">"</span>sk-local-placeholder<span class="pl-pds">"</span></span>
+      },
+      <span class="pl-ent">"models"</span>: {
+        <span class="pl-ent">"deepseek-chat"</span>: { <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>DeepSeek 快速<span class="pl-pds">"</span></span>, <span class="pl-ent">"tool_call"</span>: <span class="pl-c1">true</span> },
+        <span class="pl-ent">"deepseek-reasoner"</span>: { <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>DeepSeek 专家<span class="pl-pds">"</span></span>, <span class="pl-ent">"tool_call"</span>: <span class="pl-c1">true</span> }
+      }
+    }
+  }
+}</pre></div>
+<p dir="auto">桥接模型同理：把 <code>baseURL</code> 换成对应板块「连接信息」卡片里的地址，<code>apiKey</code> 换成卡片里的密钥，模型 ID 带对应前缀。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">8. 目录结构</h2><a id="user-content-8-目录结构" class="anchor" aria-label="Permalink: 8. 目录结构" href="#8-目录结构"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">以 <code>AIReverseProxy.exe</code> 所在目录为根目录，与启动时的工作目录无关：</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="&lt;exe 目录&gt;\
+  AIReverseProxy.exe
+  config.json                  主配置（本机生成，不入库）
+  config\
+    site-overrides.json        用户手工覆盖，优先级最高
+    site-adapters.json         机器可读的站点适配规则库
+    version.json               主版本号
+  cjs\
+    &lt;site&gt;-driver.cjs          驱动入口
+    lib\driver-core.cjs        驱动运行时
+    lib\site-adapters.cjs      规则合并逻辑
+    lib\site-overrides.cjs     覆盖配置合并逻辑
+    sites\&lt;site&gt;.cjs           站点配置
+    sites\&lt;site&gt;.scan.json     扫描原始数据与诊断
+  electron-ui\                 控制台：index.html / main.cjs / preload.cjs
+  assets\                      LOGO 与图标
+  tianyi\ workbuddy\          两个额度/账号池桥接
+  localmodels\                 本地模型双网关
+  relaylib\                    通用注册/卸载引擎
+  data\                        登录 profile、历史、搜索记录（不入库）
+  logs\                        按日期滚动的日志（不入库）
+  docs\                        站点适配文档、使用说明、设计规格
+  tools\                       扫描器、打包、版本递增、桌面启动器"><pre lang="text" class="notranslate"><code>&lt;exe 目录&gt;\
+  AIReverseProxy.exe
+  config.json                  主配置（本机生成，不入库）
+  config\
+    site-overrides.json        用户手工覆盖，优先级最高
+    site-adapters.json         机器可读的站点适配规则库
+    version.json               主版本号
+  cjs\
+    &lt;site&gt;-driver.cjs          驱动入口
+    lib\driver-core.cjs        驱动运行时
+    lib\site-adapters.cjs      规则合并逻辑
+    lib\site-overrides.cjs     覆盖配置合并逻辑
+    sites\&lt;site&gt;.cjs           站点配置
+    sites\&lt;site&gt;.scan.json     扫描原始数据与诊断
+  electron-ui\                 控制台：index.html / main.cjs / preload.cjs
+  assets\                      LOGO 与图标
+  tianyi\ workbuddy\          两个额度/账号池桥接
+  localmodels\                 本地模型双网关
+  relaylib\                    通用注册/卸载引擎
+  data\                        登录 profile、历史、搜索记录（不入库）
+  logs\                        按日期滚动的日志（不入库）
+  docs\                        站点适配文档、使用说明、设计规格
+  tools\                       扫描器、打包、版本递增、桌面启动器
+</code></pre></div>
+<p dir="auto">源码仓库额外包含 <code>src/</code>（Rust 网关）、<code>Cargo.toml</code>、<code>Cargo.lock</code>、<code>Makefile</code>、<code>Makefile.unix</code>、<code>README.md</code>、<code>Handoff.md</code>、<code>CHANGELOG.md</code>、<code>LICENSE</code>、<code>NOTICE.md</code>。</p>
+<p dir="auto">各桥接模块自成一套小项目：提供 <code>config.example.json</code>（脱敏模板）、<code>register.py</code>、<code>version.json</code>、<code>README.md</code> 与版本记录，以及各自的网关实现、诊断脚本与测试脚本；转发类模块另有 <code>HANDOFF.md</code> 交接件。<code>workbuddy/</code> 额外随包分发 Go 源码（<code>cmd/</code>、<code>internal/</code>）与 <code>config.example.json</code>，便于审查与重编译。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">9. 图形界面功能</h2><a id="user-content-9-图形界面功能" class="anchor" aria-label="Permalink: 9. 图形界面功能" href="#9-图形界面功能"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">左侧导航与底部停靠栏共五个板块：<strong>网关控制</strong>、<strong>天翼池</strong>、<strong>WorkBuddy 池</strong>、<strong>本地模型</strong>、<strong>对话</strong>。</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>板块</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网关控制</td>
+<td>工作台内以分段子标签收纳八个子页：概览（状态、模型、Ping、登录、切换/删除站点）、扫描（网络搜索、扫描站点、添加为当前站点）、配置（编辑配置、初始化、清理运行数据、profile 缓存整理、本机接入方）、历史、日志、构建（编译同步与便携打包）、额度（检测、压缩续接、自动监控）、选择器（手工覆盖并测试）</td>
+</tr>
+<tr>
+<td>天翼池</td>
+<td>一键启停、只读诊断与真实探测、白名单模型注册、多 <code>sk-</code> Key 池增删改与启停、配置、脱敏审计日志</td>
+</tr>
+<tr>
+<td>WorkBuddy 池</td>
+<td>一键启停、内置运维面板（OAuth 登录、账号池、签到、积分）、账号状态、诊断、配置、运行日志</td>
+</tr>
+<tr>
+<td>本地模型</td>
+<td>Strata / Maya 双网关三态探测、模型目录、连接信息、注册/卸载</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">| 对话 | 左右两栏聊天，会话列表按站点分组并可折叠，右键删除；模型下拉框按「桥接 · xxx」「本地模型」分组，支持流式开关 |</p>
+<p dir="auto">危险或不可逆操作（卸载桥接模型、删除站点、清理运行数据）在界面上保留明确的后果提示与二次确认。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">站点扫描</h3><a id="user-content-站点扫描" class="anchor" aria-label="Permalink: 站点扫描" href="#站点扫描"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>默认发送一条校准消息</li>
+<li>保存发送前的 DOM 快照</li>
+<li>发送后通过新增文本块学习用户消息、回复正文等选择器</li>
+<li>探测模型菜单并生成真实模型列表与 <code>applyModel</code></li>
+<li>用生成的表达式做端到端自验证</li>
+<li>把选择器、回复样本和验证结果写入 <code>.scan.json</code></li>
+</ol>
+<p dir="auto">扫描成功后点 <strong>添加为当前站点</strong>，会自动写配置并重启网关。当前站点下拉框只自动列出内置站点和自验证通过的扫描站点；手动添加过的站点记录在 <code>data/manual-sites.json</code>，即使后来验证失败也会保留。固定预设站点 <code>deepseek / qwen / doubao / gpt / kimi / zchat / tencent</code> 不允许删除。</p>
+<p dir="auto">扫描页可填写<strong>复用已登录账号</strong>，直接使用 <code>data/profiles/&lt;site&gt;-&lt;account&gt;/</code> 中的登录态；命令行对应 <code>--profile &lt;account&gt;</code>。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">网络搜索</h3><a id="user-content-网络搜索" class="anchor" aria-label="Permalink: 网络搜索" href="#网络搜索"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">扫描页提供预设关键词（AI 聊天、国内大模型、通义千问、豆包、文心一言、DeepSeek）、结果保存到 <code>data/web-search.json</code>、紧凑可滚动的已保存网址列表、删除单条与清空记录。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">选择器维护</h3><a id="user-content-选择器维护" class="anchor" aria-label="Permalink: 选择器维护" href="#选择器维护"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>选择目标站点</li>
+<li>填写输入框、发送按钮、用户消息、助手消息、回复正文等选择器</li>
+<li>可选填写模型列表，每行 <code>模型id|显示名称</code></li>
+<li>点 <strong>保存覆盖</strong>，写入 <code>config/site-overrides.json</code> 与 <code>dist/config/site-overrides.json</code></li>
+<li>登录后点 <strong>测试选择器</strong> 查看每个选择器的匹配数量与可见数量</li>
+<li>重启网关或重新切换站点让驱动加载新覆盖</li>
+</ol>
+<p dir="auto">覆盖优先级高于自动生成配置，重新扫描不会覆盖手工维护的选择器。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">站点适配规则库与文档</h3><a id="user-content-站点适配规则库与文档" class="anchor" aria-label="Permalink: 站点适配规则库与文档" href="#站点适配规则库与文档"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>config/site-adapters.json</code> 保存已验证规则：按站点 ID 或域名命中的精确规则（<code>kimi</code>、<code>zchat</code>、<code>doubao</code>、<code>baidu-wenxin</code>），以及识别 <code>contenteditable</code> 富文本输入、常见用户/助手消息节点的通用规则。扫描器在扫描阶段和校准阶段两次应用规则，驱动运行时也会加载；手工覆盖优先级更高。</p>
+<p dir="auto">遇到 DOM 改版、富文本编辑器、误判消息节点时按站点查看 <code>docs/sites/</code>：<a href="https://github.com/CuillaUI/AIReverseProxy/blob/master/docs/sites/README.md">总索引</a>、<a href="https://github.com/CuillaUI/AIReverseProxy/blob/master/docs/sites/kimi.md">Kimi</a>、<a href="https://github.com/CuillaUI/AIReverseProxy/blob/master/docs/sites/zchat.md">Z.ai / zchat</a>、<a href="https://github.com/CuillaUI/AIReverseProxy/blob/master/docs/sites/tencent.md">腾讯 AI Studio</a>、<a href="https://github.com/CuillaUI/AIReverseProxy/blob/master/docs/sites/doubao.md">豆包</a>、<a href="https://github.com/CuillaUI/AIReverseProxy/blob/master/docs/sites/baidu-wenxin.md">文心一言</a>。</p>
+<p dir="auto">约定：运行时覆盖只写 <code>config/site-overrides.json</code>，人工排障经验写 <code>docs/sites/&lt;站点&gt;.md</code>，不在 driver-core 里为单个站点堆特判分支。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">10. 命令行</h2><a id="user-content-10-命令行" class="anchor" aria-label="Permalink: 10. 命令行" href="#10-命令行"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run</code>（默认）</td>
+<td>启动 HTTP 网关</td>
+</tr>
+<tr>
+<td><code>run --no-open</code></td>
+<td>启动网关但不打开控制台/引导页</td>
+</tr>
+<tr>
+<td><code>init</code></td>
+<td>在 exe 同目录生成默认 <code>config.json</code></td>
+</tr>
+<tr>
+<td><code>init --force</code></td>
+<td>覆盖已有配置</td>
+</tr>
+<tr>
+<td><code>clean --dry-run</code></td>
+<td>只打印将删除的目录</td>
+</tr>
+<tr>
+<td><code>clean</code></td>
+<td>删除 <code>data/</code></td>
+</tr>
+<tr>
+<td><code>clean --logs</code></td>
+<td>同时删除 <code>data/</code> 和 <code>logs/</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">配置位置固定为 <code>&lt;exe 目录&gt;/config.json</code>，不读环境变量，也不从其它目录查找。系统 <code>PATH</code> 只用于找到 node 与浏览器可执行文件，不是本项目的配置项。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">11. 配置</h2><a id="user-content-11-配置" class="anchor" aria-label="Permalink: 11. 配置" href="#11-配置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Host</code></td>
+<td><code>127.0.0.1:6788</code></td>
+<td>监听地址</td>
+</tr>
+<tr>
+<td><code>LogLeastLevel</code></td>
+<td><code>""</code></td>
+<td>日志级别，空为 info</td>
+</tr>
+<tr>
+<td><code>Site</code></td>
+<td><code>deepseek</code></td>
+<td>当前站点标识，空值回落 deepseek</td>
+</tr>
+<tr>
+<td><code>Headless</code></td>
+<td><code>true</code></td>
+<td>请求用无头浏览器，登录始终有头</td>
+</tr>
+<tr>
+<td><code>TimeoutSecs</code></td>
+<td><code>240</code></td>
+<td>等待网页回答的秒数</td>
+</tr>
+<tr>
+<td><code>LoginWaitSecs</code></td>
+<td><code>300</code></td>
+<td><code>/login</code> 等待人工登录秒数</td>
+</tr>
+<tr>
+<td><code>MaxConcurrent</code></td>
+<td><code>1</code></td>
+<td>同时占用浏览器的请求数</td>
+</tr>
+<tr>
+<td><code>ChromePath</code></td>
+<td><code>null</code></td>
+<td>浏览器路径，空则自动探测</td>
+</tr>
+<tr>
+<td><code>Proxy</code></td>
+<td><code>""</code></td>
+<td>浏览器代理</td>
+</tr>
+<tr>
+<td><code>IgnoreTools</code></td>
+<td><code>false</code></td>
+<td>为 true 时忽略 <code>tools</code></td>
+</tr>
+<tr>
+<td><code>SpeedControl</code></td>
+<td><code>null</code></td>
+<td>保留字段</td>
+</tr>
+<tr>
+<td><code>ApiKey</code></td>
+<td><code>""</code></td>
+<td>非空时 <code>/v1</code> 请求须带 <code>Authorization: Bearer &lt;key&gt;</code></td>
+</tr>
+<tr>
+<td><code>FallbackSites</code></td>
+<td><code>[]</code></td>
+<td>故障转移备用站点链，如 <code>["qwen","doubao"]</code></td>
+</tr>
+<tr>
+<td><code>MaxBodyBytes</code></td>
+<td><code>1048576</code></td>
+<td>请求体上限字节，超过返回 413</td>
+</tr>
+<tr>
+<td><code>RateLimitPerMin</code></td>
+<td><code>0</code></td>
+<td>每 IP 每分钟请求上限，0 关闭</td>
+</tr>
+<tr>
+<td><code>CacheTtlSecs</code></td>
+<td><code>0</code></td>
+<td>响应缓存存活秒数，0 关闭</td>
+</tr>
+<tr>
+<td><code>CacheMaxEntries</code></td>
+<td><code>128</code></td>
+<td>响应缓存最大条目数</td>
+</tr>
+<tr>
+<td><code>TrueStream</code></td>
+<td><code>true</code></td>
+<td>真流式开关（无工具时增量推送）</td>
+</tr>
+<tr>
+<td><code>WatchdogSecs</code></td>
+<td><code>0</code></td>
+<td>驱动健康巡检间隔秒数，0 关闭</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><strong>热更新</strong>：<code>TimeoutSecs / ApiKey / FallbackSites / MaxBodyBytes / RateLimitPerMin / CacheTtlSecs / CacheMaxEntries / TrueStream / IgnoreTools / WatchdogSecs</code> 可通过 <code>POST /config</code> 即时生效；<code>Host / MaxConcurrent / ChromePath / Proxy / Site</code> 影响进程绑定或驱动 spawn，需重启网关生效。</p>
+<p dir="auto">驱动固定为 <code>cjs/&lt;Site&gt;-driver.cjs</code>，换站点后重启生效：</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{ &quot;Site&quot;: &quot;qwen&quot; }"><pre>{ <span class="pl-ent">"Site"</span>: <span class="pl-s"><span class="pl-pds">"</span>qwen<span class="pl-pds">"</span></span> }</pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">12. HTTP API</h2><a id="user-content-12-http-api" class="anchor" aria-label="Permalink: 12. HTTP API" href="#12-http-api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>健康检查</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/status</code></td>
+<td>驱动、浏览器、登录态、模型信息</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/clients</code></td>
+<td>接入方统计</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/queue</code></td>
+<td>队列与并发状态（在途/排队/上限/空闲槽位）</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/metrics</code></td>
+<td>Prometheus 运行指标</td>
+</tr>
+<tr>
+<td>GET / POST</td>
+<td><code>/config</code></td>
+<td>查看当前配置（ApiKey 脱敏）/ 运行时热更新</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/control</code></td>
+<td>浏览器控制台</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/guide</code></td>
+<td>浏览器引导页</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/login</code></td>
+<td>打开有头浏览器等待人工登录</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/login/close</code></td>
+<td>关闭登录浏览器但不退出驱动</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/selectors/test</code></td>
+<td>测试站点选择器匹配情况</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/selectors/reload</code></td>
+<td>热加载 site-overrides.json，无需重启</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/selectors/repair</code></td>
+<td>自适应修复输入框选择器并写回覆盖</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/ping</code></td>
+<td>检查模型是否可用</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/quota</code></td>
+<td>额度探测</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/v1/models</code></td>
+<td>OpenAI 模型列表（支持 <code>?site=</code>）</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/chat/completions</code></td>
+<td>OpenAI 对话补全（支持 <code>site</code>/<code>reset</code> 扩展字段）</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/history</code></td>
+<td>会话列表</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/history/{id}</code></td>
+<td>查看会话</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/history/{id}/download</code></td>
+<td>下载会话</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">对话示例</h3><a id="user-content-对话示例" class="anchor" aria-label="Permalink: 对话示例" href="#对话示例"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="curl.exe -s http://127.0.0.1:6788/v1/chat/completions `
+  -H &quot;Content-Type: application/json&quot; `
+  -d &quot;{\&quot;model\&quot;:\&quot;deepseek-chat\&quot;,\&quot;messages\&quot;:[{\&quot;role\&quot;:\&quot;user\&quot;,\&quot;content\&quot;:\&quot;只回答两个字：你好\&quot;}]}&quot;"><pre><span class="pl-c1">curl.exe</span> <span class="pl-k">-</span>s http:<span class="pl-k">//</span><span class="pl-c1">127.0</span>.<span class="pl-c1">0.1</span>:<span class="pl-c1">6788</span><span class="pl-k">/</span>v1<span class="pl-k">/</span>chat<span class="pl-k">/</span>completions <span class="pl-k">`</span>
+  <span class="pl-k">-</span>H <span class="pl-s"><span class="pl-pds">"</span>Content-Type: application/json<span class="pl-pds">"</span></span> <span class="pl-k">`</span>
+  <span class="pl-k">-</span>d <span class="pl-s"><span class="pl-pds">"</span>{\<span class="pl-pds">"</span></span>model\<span class="pl-s"><span class="pl-pds">"</span>:\<span class="pl-pds">"</span></span>deepseek<span class="pl-k">-</span>chat\<span class="pl-s"><span class="pl-pds">"</span>,\<span class="pl-pds">"</span></span>messages\<span class="pl-s"><span class="pl-pds">"</span>:[{\<span class="pl-pds">"</span></span>role\<span class="pl-s"><span class="pl-pds">"</span>:\<span class="pl-pds">"</span></span>user\<span class="pl-s"><span class="pl-pds">"</span>,\<span class="pl-pds">"</span></span>content\<span class="pl-s"><span class="pl-pds">"</span>:\<span class="pl-pds">"</span></span>只回答两个字：你好\<span class="pl-s"><span class="pl-pds">"</span>}]}<span class="pl-pds">"</span></span></pre></div>
+<p dir="auto"><code>stream: true</code> 时返回标准 SSE，响应头带 <code>x-request-id</code>。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto"><code>/login</code> 参数</h3><a id="user-content-login-参数" class="anchor" aria-label="Permalink: /login 参数" href="#login-参数"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>site</code></td>
+<td>站点标识，默认当前站点</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>浏览器 profile，默认 <code>default</code></td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td>等待秒数，默认 <code>LoginWaitSecs</code></td>
+</tr>
+<tr>
+<td><code>driver</code></td>
+<td>自定义驱动脚本路径</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">多站点故障转移</h3><a id="user-content-多站点故障转移" class="anchor" aria-label="Permalink: 多站点故障转移" href="#多站点故障转移"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{ &quot;Site&quot;: &quot;deepseek&quot;, &quot;FallbackSites&quot;: [&quot;qwen&quot;, &quot;doubao&quot;] }"><pre>{ <span class="pl-ent">"Site"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek<span class="pl-pds">"</span></span>, <span class="pl-ent">"FallbackSites"</span>: [<span class="pl-s"><span class="pl-pds">"</span>qwen<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>doubao<span class="pl-pds">"</span></span>] }</pre></div>
+<p dir="auto">非流式依次尝试候选站点，任一成功即返回；流式在请求开始前对候选站点做额度预检，选第一个健康站点，不做流中切换。每次实际切换计入 <code>aireverseproxy_failovers</code>。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">响应缓存</h3><a id="user-content-响应缓存" class="anchor" aria-label="Permalink: 响应缓存" href="#响应缓存"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{ &quot;CacheTtlSecs&quot;: 60, &quot;CacheMaxEntries&quot;: 128 }"><pre>{ <span class="pl-ent">"CacheTtlSecs"</span>: <span class="pl-c1">60</span>, <span class="pl-ent">"CacheMaxEntries"</span>: <span class="pl-c1">128</span> }</pre></div>
+<p dir="auto">相同 <code>(站点+模型+问题+工具文本)</code> 在 TTL 内重复请求直接命中缓存，不再操作浏览器。仅缓存纯文本成功回复，命中计入 <code>aireverseproxy_cache_hits</code>。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">鉴权与限流</h3><a id="user-content-鉴权与限流" class="anchor" aria-label="Permalink: 鉴权与限流" href="#鉴权与限流"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{ &quot;ApiKey&quot;: &quot;sk-local-xxx&quot;, &quot;RateLimitPerMin&quot;: 60, &quot;MaxBodyBytes&quot;: 1048576 }"><pre>{ <span class="pl-ent">"ApiKey"</span>: <span class="pl-s"><span class="pl-pds">"</span>sk-local-xxx<span class="pl-pds">"</span></span>, <span class="pl-ent">"RateLimitPerMin"</span>: <span class="pl-c1">60</span>, <span class="pl-ent">"MaxBodyBytes"</span>: <span class="pl-c1">1048576</span> }</pre></div>
+<p dir="auto"><code>ApiKey</code> 非空时 <code>/v1/*</code> 须带 <code>Authorization: Bearer sk-local-xxx</code>，否则 401；控制台/登录等本地管理接口保持开放。限流按 IP 滑动窗口，超限 429；请求体超限 413。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">真流式与多模态</h3><a id="user-content-真流式与多模态" class="anchor" aria-label="Permalink: 真流式与多模态" href="#真流式与多模态"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>TrueStream=true</code>（默认）且请求无 <code>tools</code> 时，驱动在网页生成过程中按增量推送 <code>stream-chunk</code>，网关实时转发 SSE，控制台逐字渲染。有 <code>tools</code> 时为保证工具块完整，退回假流式。</p>
+<p dir="auto"><code>messages[].content</code> 数组中的 <code>image_url</code> 部分（<code>data:</code> base64 或 http 链接）经 CDP <code>DOM.setFileInputFiles</code> 注入页面 <code>input[type=file]</code> 附件通道，再发送文本；站点无附件 input 时图片被跳过（日志可见）。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">指标与队列</h3><a id="user-content-指标与队列" class="anchor" aria-label="Permalink: 指标与队列" href="#指标与队列"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><code>GET /metrics</code>：请求总数/成功/失败、缓存命中、故障转移、估算 token、真流式数、平均延迟、缓存条目、在途/排队/并发上限</li>
+<li><code>GET /queue</code>：<code>active</code> / <code>waiting</code> / <code>max_concurrent</code> / <code>available_permits</code>，控制台每 5 秒自动刷新</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">选择器与配置热更新</h3><a id="user-content-选择器与配置热更新" class="anchor" aria-label="Permalink: 选择器与配置热更新" href="#选择器与配置热更新"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="curl.exe -sS -X POST http://127.0.0.1:6788/selectors/reload -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;site\&quot;:\&quot;zchat\&quot;}&quot;
+curl.exe -sS -X POST http://127.0.0.1:6788/selectors/test -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;site\&quot;:\&quot;zchat\&quot;,\&quot;selectors\&quot;:{\&quot;input\&quot;:\&quot;#chat-input\&quot;,\&quot;send\&quot;:\&quot;#send-message-button\&quot;}}&quot;
+curl.exe -sS -X POST http://127.0.0.1:6788/config -H &quot;Content-Type: application/json&quot; -d &quot;{\&quot;TimeoutSecs\&quot;:180,\&quot;CacheTtlSecs\&quot;:60}&quot;"><pre><span class="pl-c1">curl.exe</span> <span class="pl-k">-</span>sS <span class="pl-k">-</span>X POST http:<span class="pl-k">//</span><span class="pl-c1">127.0</span>.<span class="pl-c1">0.1</span>:<span class="pl-c1">6788</span><span class="pl-k">/</span>selectors<span class="pl-k">/</span>reload <span class="pl-k">-</span>H <span class="pl-s"><span class="pl-pds">"</span>Content-Type: application/json<span class="pl-pds">"</span></span> <span class="pl-k">-</span>d <span class="pl-s"><span class="pl-pds">"</span>{\<span class="pl-pds">"</span></span>site\<span class="pl-s"><span class="pl-pds">"</span>:\<span class="pl-pds">"</span></span>zchat\<span class="pl-s"><span class="pl-pds">"</span>}<span class="pl-pds">"</span></span>
+<span class="pl-c1">curl.exe</span> <span class="pl-k">-</span>sS <span class="pl-k">-</span>X POST http:<span class="pl-k">//</span><span class="pl-c1">127.0</span>.<span class="pl-c1">0.1</span>:<span class="pl-c1">6788</span><span class="pl-k">/</span>selectors<span class="pl-k">/</span>test <span class="pl-k">-</span>H <span class="pl-s"><span class="pl-pds">"</span>Content-Type: application/json<span class="pl-pds">"</span></span> <span class="pl-k">-</span>d <span class="pl-s"><span class="pl-pds">"</span>{\<span class="pl-pds">"</span></span>site\<span class="pl-s"><span class="pl-pds">"</span>:\<span class="pl-pds">"</span></span>zchat\<span class="pl-s"><span class="pl-pds">"</span>,\<span class="pl-pds">"</span></span>selectors\<span class="pl-s"><span class="pl-pds">"</span>:{\<span class="pl-pds">"</span></span>input\<span class="pl-s"><span class="pl-pds">"</span>:\<span class="pl-pds">"</span></span><span class="pl-c"><span class="pl-c">#</span>chat-input\",\"send\":\"#send-message-button\"}}"</span>
+<span class="pl-c1">curl.exe</span> <span class="pl-k">-</span>sS <span class="pl-k">-</span>X POST http:<span class="pl-k">//</span><span class="pl-c1">127.0</span>.<span class="pl-c1">0.1</span>:<span class="pl-c1">6788</span><span class="pl-k">/</span>config <span class="pl-k">-</span>H <span class="pl-s"><span class="pl-pds">"</span>Content-Type: application/json<span class="pl-pds">"</span></span> <span class="pl-k">-</span>d <span class="pl-s"><span class="pl-pds">"</span>{\<span class="pl-pds">"</span></span>TimeoutSecs\<span class="pl-s"><span class="pl-pds">"</span>:180,\<span class="pl-pds">"</span></span>CacheTtlSecs\<span class="pl-s"><span class="pl-pds">"</span>:60}<span class="pl-pds">"</span></span></pre></div>
+<p dir="auto"><code>/selectors/test</code> 返回每个选择器的 <code>count</code>、<code>visible</code> 与最后一个匹配元素的 <code>html</code> 片段；也可传 <code>expression</code> 执行只读表达式查看真实 DOM。<code>/selectors/repair</code> 探测通用输入框，把通用填值模板写回覆盖配置并热加载。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">结构化错误</h3><a id="user-content-结构化错误" class="anchor" aria-label="Permalink: 结构化错误" href="#结构化错误"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">所有错误遵循 OpenAI 标准 <code>{"error":{"message","type","code"}}</code>，<code>code</code> 按文本自动归类：<code>login_required</code>(401) / <code>quota_exhausted</code>(429) / <code>network_timeout</code>(504) / <code>selector_stale</code>(502) / <code>driver_unavailable</code>(502) / <code>invalid_api_key</code>(401) / <code>rate_limited</code>(429) / <code>payload_too_large</code>(413) / <code>web_driver</code>(502 兜底)。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">13. 数据目录</h2><a id="user-content-13-数据目录" class="anchor" aria-label="Permalink: 13. 数据目录" href="#13-数据目录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assets/logo.png</code></td>
+<td>项目 LOGO，512×512 透明背景</td>
+</tr>
+<tr>
+<td><code>assets/logo-128.png</code></td>
+<td>小尺寸 LOGO</td>
+</tr>
+<tr>
+<td><code>assets/logo.ico</code></td>
+<td>Windows 窗口与任务栏图标</td>
+</tr>
+<tr>
+<td><code>data/profiles/&lt;site&gt;-&lt;profile&gt;/</code></td>
+<td>Cookie、localStorage 等登录态（只留登录态，磁盘缓存外置到系统临时区）</td>
+</tr>
+<tr>
+<td><code>data/history/&lt;id&gt;.json</code></td>
+<td>会话历史</td>
+</tr>
+<tr>
+<td><code>data/web-search.json</code></td>
+<td>网络搜索记录</td>
+</tr>
+<tr>
+<td><code>data/calibration.json</code></td>
+<td>校准数据</td>
+</tr>
+<tr>
+<td><code>logs/YYYY-MM-DD.log</code></td>
+<td>日志</td>
+</tr>
+<tr>
+<td><code>config/site-overrides.json</code></td>
+<td>选择器覆盖配置</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><code>clean</code> 默认删除整个 <code>data/</code>；<code>--logs</code> 才删 <code>logs/</code>。执行前先停掉网关和浏览器，避免文件占用。</p>
+<p dir="auto"><strong>体积约定（200 MB 上限）</strong>：profile 里只保留登录态（Cookie、Login Data、Local Storage、Session Storage、IndexedDB、<code>Local State</code> 解密密钥），磁盘缓存经 <code>--disk-cache-dir</code> 落到 <code>%TEMP%\AIReverseProxy-cache\</code>，Edge 遥测文件由驱动在启动前自动清除。手工清理时按黑名单删缓存即可，不要删上述登录态文件。<code>dist/release/</code>、<code>target/</code> 均为可再生产物，随时可删。</p>
+<p dir="auto">配置管理页提供 <strong>分析 profile</strong>（按站点列出总大小、可清理缓存大小、需保留数据大小，并写报告）与 <strong>清理缓存</strong>（只删明确列出的可再生缓存目录，不删 Cookies、登录数据、Local Storage 和 IndexedDB）。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">14. 编译与发布</h2><a id="user-content-14-编译与发布" class="anchor" aria-label="Permalink: 14. 编译与发布" href="#14-编译与发布"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cargo build --release
+copy target\release\AIReverseProxy.exe dist\
+xcopy /E /I /Y cjs dist\cjs"><pre>cargo build <span class="pl-k">--</span>release
+copy target\release\<span class="pl-c1">AIReverseProxy.exe</span> dist\
+xcopy <span class="pl-k">/</span>E <span class="pl-k">/</span>I <span class="pl-k">/</span>Y cjs dist\cjs</pre></div>
+<p dir="auto">或使用 Makefile：</p>
+<div class="highlight highlight-source-batchfile notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="make dist
+make release"><pre>make dist
+make release</pre></div>
+<p dir="auto"><code>release</code> 和界面里的 <strong>编译打包</strong> 会生成 <code>dist/release/AIReverseProxy-v&lt;版本&gt;-portable.zip</code>：</p>
+<ul dir="auto">
+<li><code>AIReverseProxy.exe</code> 与默认配置</li>
+<li><code>electron-ui/</code>：控制台界面源码</li>
+<li><code>electron/</code>：Electron 运行时，不依赖电脑上的 Node 或 Electron 安装；网关跑站点驱动时优先找 <code>node/node.exe</code>，找不到就用 <code>electron.exe</code>（<code>ELECTRON_RUN_AS_NODE</code> 纯 Node 模式），最后回落到系统 PATH 里的 <code>node</code></li>
+<li><code>cjs/</code>、<code>dist/cjs/</code>：站点驱动与适配规则</li>
+<li><code>tools/</code>、<code>docs/</code>：扫描工具与站点文档</li>
+<li><code>start-console.bat</code>、<code>start-gateway.bat</code>：相对路径启动脚本</li>
+<li><code>README.md</code>、<code>LICENSE</code>、<code>CHANGELOG.md</code>、<code>Handoff.md</code></li>
+</ul>
+<p dir="auto">解压到任意目录后双击 <code>start-console.bat</code> 即可使用，所有启动脚本使用 <code>%~dp0</code> 相对路径。便携包中同时保留 Electron 自带的 <code>LICENSE</code> 与 <code>LICENSES.chromium.html</code>。</p>
+<p dir="auto">版本号位于控制台最下方正中间，其左侧显示 GitHub 仓库链接。版本信息在 <code>config/version.json</code>；每次修改代码后运行 <code>node tools/bump-version.cjs "修改说明"</code>，版本号自动加 <code>0.01</code> 并写入 <code>CHANGELOG.md</code>。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">15. 常见问题</h2><a id="user-content-15-常见问题" class="anchor" aria-label="Permalink: 15. 常见问题" href="#15-常见问题"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>502 ... not logged in</code></td>
+<td>打开 <code>/login</code> 重新登录（控制台「重新登录」可强制重扫）；登录态与机器绑定，不能随便携包迁移</td>
+</tr>
+<tr>
+<td>端口被占用</td>
+<td>改 <code>Host</code>，或关闭占用端口的进程</td>
+</tr>
+<tr>
+<td>找不到浏览器</td>
+<td>配置 <code>ChromePath</code></td>
+</tr>
+<tr>
+<td>网站地区受限</td>
+<td>配置 <code>Proxy</code> 后重新登录</td>
+</tr>
+<tr>
+<td>驱动脚本不存在</td>
+<td>确认 <code>cjs/&lt;Site&gt;-driver.cjs</code> 与 exe 同目录</td>
+</tr>
+<tr>
+<td>回复为空</td>
+<td>看 <code>/status</code> 和 <code>logs/</code>，或检查站点选择器</td>
+</tr>
+<tr>
+<td>扫描后不能用</td>
+<td>看 <code>.scan.json</code> 的 <code>validation</code>，手工补覆盖或删除重扫</td>
+</tr>
+<tr>
+<td>GUI 不显示</td>
+<td>运行 <code>electron-ui/start-ui.bat</code> 或桌面启动文件</td>
+</tr>
+<tr>
+<td>Strata 目录为空</td>
+<td>打开 <code>strata-desktop.exe</code> → Models 页选中模型 → 点「Apply settings and load」→ 引擎在 8080 起来（需先停 Maya）→ 回控制台点刷新</td>
+</tr>
+<tr>
+<td>桥接模型不出现在下拉框</td>
+<td>确认对应网关已启动且 <code>/v1/models</code> 非空；控制台重新进入该板块刷新连接信息</td>
+</tr>
+<tr>
+<td>天翼模型提示「未订阅」</td>
+<td>先在天翼控制台「开通管理」订阅后再用</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">停止网关：</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="Get-Process AIReverseProxy -ErrorAction SilentlyContinue | Stop-Process -Force"><pre><span class="pl-c1">Get-Process</span> AIReverseProxy <span class="pl-k">-</span>ErrorAction SilentlyContinue <span class="pl-k">|</span> <span class="pl-c1">Stop-Process</span> <span class="pl-k">-</span>Force</pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">16. 本机边界</h2><a id="user-content-16-本机边界" class="anchor" aria-label="Permalink: 16. 本机边界" href="#16-本机边界"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>默认只监听 <code>127.0.0.1</code>，不要改成 <code>0.0.0.0</code> 暴露到公网</li>
+<li>需要给 <code>/v1</code> 加保护时设 <code>ApiKey</code>，客户端带 <code>Authorization: Bearer &lt;key&gt;</code>；可配合 <code>RateLimitPerMin</code> 与 <code>MaxBodyBytes</code></li>
+<li>真实登录 Cookie 由 Chromium 用操作系统密钥（Windows DPAPI）加密存于浏览器 profile；<code>data/login-state.json</code> 仅存站点/账号/时间等非敏感标记，不含 Cookie 或令牌</li>
+<li>桥接模块的本机密钥、账号池、Key 池、审计日志与备份快照全部排除在版本控制之外；仓库只提供 <code>config.example.json</code> 脱敏模板</li>
+<li>第三方站点不等于官方站点，例如 <code>grok.online</code> 不是 xAI 官方</li>
+<li>修改 <code>site-overrides.json</code> 中的选择器仅影响本项目的自动化行为，不修改目标网站</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">17. 版权</h2><a id="user-content-17-版权" class="anchor" aria-label="Permalink: 17. 版权" href="#17-版权"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">本项目版权归 <strong>CuillaUI</strong> 所有，采用 <strong>MIT License</strong> 发布。</p>
+<ul dir="auto">
+<li>完整许可文本：<code>LICENSE</code></li>
+<li>项目版权声明：<code>NOTICE.md</code></li>
+<li>版权声明：<code>Copyright (c) 2026 CuillaUI</code></li>
+<li><code>workbuddy/</code> 整合自 <a href="https://github.com/misakano7545/workbuddy2api-panel">misakano7545/workbuddy2api-panel</a>（上游 <code>Sliverkiss/workbuddy2api</code>，MIT 许可），保留其 <code>LICENSE</code> 与 Go 源码</li>
+</ul>
+<p dir="auto">完整开发交接见 <code>Handoff.md</code>，版本历史见 <code>CHANGELOG.md</code>。</p>
+</article></div></div>
+        </div>
+      </div>
+      <footer class="site-foot">
+        <label class="theme-select">
+          <select id="theme-select" aria-label="外观主题">
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+            <option value="system">自动</option>
+          </select>
+        </label><span>CuillaUI · v1.27.19</span>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

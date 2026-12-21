@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f5f7" />
+  <title>dsh-model-master · CuillaUI 项目</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sindresorhus/github-markdown-css@main/github-markdown-light.css" />
+  <link rel="stylesheet" href="assets/vinote-theme.css" />
+  <style>
+/* 项目详情页：README 正文容器 */
+.readme-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:8px; }
+.readme-head h1 { margin:0; }
+.readme-sub { color:var(--ink-2); font-size:15px; margin:0 0 20px; max-width:760px; }
+.readme-actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 28px; }
+.readme-body { max-width:980px; }
+.readme-frame { background:var(--card); border:1px solid var(--line); border-radius:var(--radius-card);
+  box-shadow:var(--shadow-card); padding:clamp(18px,3vw,34px); overflow-x:auto; }
+.readme-frame .markdown-body { background:transparent; color:var(--ink); font-size:14.5px; line-height:1.65; }
+.readme-frame .markdown-body img { max-width:100%; height:auto; }
+.readme-frame .markdown-body table { display:block; width:max-content; max-width:100%; overflow:auto; }
+.readme-frame .markdown-body a { color:var(--brand); }
+.readme-frame .markdown-body h1,.readme-frame .markdown-body h2 { border-bottom:1px solid var(--line); padding-bottom:.3em; }
+.readme-frame .markdown-body pre { background:var(--paper-2); border-radius:12px; padding:14px 16px; overflow:auto; }
+.readme-frame .markdown-body code { font-family:var(--font-mono); }
+/* markdown-body 自带浅色文字色，深色主题下需要反转 */
+:root[data-theme="dark"] .readme-frame .markdown-body { color:var(--ink); }
+:root[data-theme="dark"] .readme-frame .markdown-body table tr { background:transparent; border-color:var(--line); }
+:root[data-theme="dark"] .readme-frame .markdown-body table th,
+:root[data-theme="dark"] .readme-frame .markdown-body table td { border-color:var(--line); }
+</style>
+</head>
+<body data-page="project-dsh-model-master">
+  <div class="ambient" aria-hidden="true"><div class="ambient-blob ambient-a"></div><div class="ambient-blob ambient-b"></div><div class="ambient-blob ambient-c"></div></div>
+  <!-- 后台管理入口：固定在页面右上角 -->
+  <a class="admin-link" href="https://github.com/CuillaUI/CuillaUI.github.io/settings/pages" target="_blank" rel="noopener noreferrer" title="后台管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>后台管理</a>
+  <div class="app-shell">
+    <main class="main">
+      <div class="page">
+        <div class="eyebrow hue-home">Project · 项目详情</div>
+        <div class="readme-head">
+          <h1 class="display page-title text-spectrum" style="font-size:clamp(30px,4vw,44px);background:linear-gradient(100deg,var(--hue,var(--brand)),#b8669a,var(--hue,var(--brand)));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">dsh-model-master</h1>
+          <span class="chip hue-home">JavaScript</span><span class="chip">★ 1</span>
+        </div>
+        <p class="readme-sub">DeepSeek Harness 的模型管理插件，ViNote 风格界面重做与交互优化。 · 话题：dsh-plugin</p>
+        <div class="readme-actions">
+          <a href="https://github.com/CuillaUI/dsh-model-master" class="btn btn-primary" target="_blank" rel="noopener noreferrer">前往真实公开仓库 →</a>
+          <a href="projects.html" class="btn btn-ink">← 返回项目列表</a>
+        </div>
+        <div class="readme-body">
+          <div class="section-label">说明文件 · README.md</div>
+          <div class="readme-frame markdown-body"><div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><markdown-accessiblity-table><table>
+  <tbody>
+  <tr>
+    <th>display_name</th>
+    <td>模型选择大师</td>
+  </tr>
+  <tr>
+    <th>display_name_en</th>
+    <td>Model Master</td>
+  </tr>
+  <tr>
+    <th>description_zh</th>
+    <td>把 DSH 的模型下拉列表接管为可搜索、可测速、可对标全球榜单的 Spotlight 大面板。</td>
+  </tr>
+  <tr>
+    <th>description_en</th>
+    <td>Turns DSH's model dropdown into a searchable Spotlight panel with speed probes and a live leaderboard.</td>
+  </tr>
+  <tr>
+    <th>author</th>
+    <td>CuillaUI</td>
+  </tr>
+  <tr>
+    <th>homepage</th>
+    <td>cuillaui.github.io</td>
+  </tr>
+  </tbody>
+</table></markdown-accessiblity-table>
+
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">dsh-model-master · 模型选择大师</h1><a id="user-content-dsh-model-master--模型选择大师" class="anchor" aria-label="Permalink: dsh-model-master · 模型选择大师" href="#dsh-model-master--模型选择大师"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<blockquote>
+<p dir="auto">A Spotlight-style model switcher for <strong>DeepSeek Harness (DSH)</strong> — with real streaming speed probes, a live global leaderboard, and a 15-language UI.</p>
+</blockquote>
+<blockquote>
+<p dir="auto"><strong><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> Fork 声明</strong>：本项目由 <a href="https://github.com/NEETnina">NEETnina</a> 原始创建（<a href="https://github.com/NEETnina/dsh-model-master">NEETnina/dsh-model-master</a>）。
+<a href="https://github.com/CuillaUI">CuillaUI</a> 在此基础上 fork 并大幅改造界面（ViNote 2.0「Porcelain &amp; Prism」设计语言、右键隐藏模型/分组、测速不通模型折叠等）。
+原始代码版权归 NEETnina；界面改造版权归 CuillaUI。两者均以 MIT 许可发布。
+完整改造记录见 <a href="https://github.com/CuillaUI/dsh-model-master/blob/main/THIRD-PARTY-NOTICES.md#fork-%E6%94%B9%E9%80%A0%E8%AE%B0%E5%BD%95cuilla-ui-fork">THIRD-PARTY-NOTICES.md</a>。</p>
+</blockquote>
+<p dir="auto">把 DSH 原生那个狭小的模型下拉列表，接管成一块可搜索、可测速、可对照全球榜单的居中大面板。<strong>你的模型按钮和菜单仍然是原生的</strong> —— 插件只在"小窗口即将弹出"的那一刻无缝接管。</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-model-master/blob/main/icon.svg"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-model-master/main/icon.svg" width="96" height="96" alt="dsh-model-master icon" style="max-width: 100%; height: auto; max-height: 96px;"></a>
+</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-model-master/blob/main/assets/screenshot-1.png"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-model-master/main/assets/screenshot-1.png" width="49%" alt="模型选择面板（深色）：渠道分组、真实测速与智能优选" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-model-master/blob/main/assets/screenshot-5.png"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-model-master/main/assets/screenshot-5.png" width="49%" alt="模型选择面板（浅色）" style="max-width: 100%;"></a>
+</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-model-master/blob/main/assets/screenshot-2.png"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-model-master/main/assets/screenshot-2.png" width="49%" alt="TOP100 全球榜单（深色）" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-model-master/blob/main/assets/screenshot-6.png"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-model-master/main/assets/screenshot-6.png" width="49%" alt="TOP100 全球榜单（浅色）" style="max-width: 100%;"></a>
+</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-model-master/blob/main/assets/screenshot-3.png"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-model-master/main/assets/screenshot-3.png" width="49%" alt="15 种界面语言" style="max-width: 100%;"></a>
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-model-master/blob/main/assets/screenshot-4.png"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-model-master/main/assets/screenshot-4.png" width="49%" alt="英文界面" style="max-width: 100%;"></a>
+</p>
+<p dir="auto"><sub>深浅主题各一张，两种配色下对比度均按同一套令牌缩放。<br>
+深/浅两张为同一面板的两套主题，非不同版本。</sub></p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">目录</h2><a id="user-content-目录" class="anchor" aria-label="Permalink: 目录" href="#目录"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><a href="#%E5%AE%83%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">它解决什么问题</a></li>
+<li><a href="#%E5%8A%9F%E8%83%BD">功能</a></li>
+<li><a href="#%E5%AE%89%E8%A3%85">安装</a></li>
+<li><a href="#%E4%BD%BF%E7%94%A8">使用</a></li>
+<li><a href="#%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%88%99%E7%BB%9D%E4%B8%8D%E7%BB%99%E5%81%87%E6%95%B0%E6%8D%AE">设计原则：绝不给假数据</a></li>
+<li><a href="#%E9%85%8D%E7%BD%AE">配置</a></li>
+<li><a href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E9%9A%90%E7%A7%81">数据与隐私</a></li>
+<li><a href="#http-api">HTTP API</a></li>
+<li><a href="#%E5%BC%80%E5%8F%91">开发</a></li>
+<li><a href="#%E5%8F%91%E5%B8%83">发布</a></li>
+<li><a href="#%E5%85%BC%E5%AE%B9%E6%80%A7">兼容性</a></li>
+<li><a href="#%E8%87%B4%E8%B0%A2%E4%B8%8E%E8%AE%B8%E5%8F%AF">致谢与许可</a></li>
+<li><a href="#%E8%AE%B8%E5%8F%AF%E8%AF%81">许可证</a></li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">它解决什么问题</h2><a id="user-content-它解决什么问题" class="anchor" aria-label="Permalink: 它解决什么问题" href="#它解决什么问题"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">DSH 原生的模型选择器是一份紧凑的下拉列表：模型一多就难找，看不出哪个快，也没有任何"这个模型到底行不行"的客观参照。</p>
+<p dir="auto">dsh-model-master 补齐三件事：</p>
+<ol dir="auto">
+<li><strong>找得快</strong> — 全局搜索、按渠道分组、以及「⚡ 智能优选」直接给出当前分组里综合最优的那个。</li>
+<li><strong>看得见快</strong> — 对任意模型发起<strong>真实流式请求</strong>，测出 TTFT（首字延迟，ms）与 TPS（生成吞吐，tok/s）。</li>
+<li><strong>有参照</strong> — 全球百强榜，数据来自 OpenRouter 模型目录里的 Artificial Analysis 指数与 Design Arena Elo。</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">功能</h2><a id="user-content-功能" class="anchor" aria-label="Permalink: 功能" href="#功能"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">接管而不取代</h3><a id="user-content-接管而不取代" class="anchor" aria-label="Permalink: 接管而不取代" href="#接管而不取代"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>一级模型按钮、原生菜单、推理等级行<strong>全部保持原生渲染与原生行为</strong>。</li>
+<li>只在两种时刻接管：已选模型时点击原生菜单里的「模型」项，或未选模型时点击按钮本身 —— 原生狭小列表换成插件面板，原生菜单自动关闭。</li>
+<li><strong>防顶掉</strong>：若其它插件占用了原生模型位导致原生按钮消失，输入框工具行会自动出现备用入口；原生恢复后自动隐藏。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">真实测速（TTFT / TPS）</h3><a id="user-content-真实测速ttft--tps" class="anchor" aria-label="Permalink: 真实测速（TTFT / TPS）" href="#真实测速ttft--tps"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>服务端发起流式请求并<strong>自己计时</strong>，浏览器不参与任何数字计算。</li>
+<li>支持 ×1 快速与 ×3 稳定（取中位数），把单次测速约 17–22% 的随机波动压下去。</li>
+<li>批量测速逐个进行（并发 2，单条超时上限 20s），可随时停止。</li>
+<li>失败<strong>如实显示失败</strong>，并区分超时 / 不可达 / 403 / 配额 / 无密钥等原因。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">全球百强榜</h3><a id="user-content-全球百强榜" class="anchor" aria-label="Permalink: 全球百强榜" href="#全球百强榜"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>最多 100 行，按 Artificial Analysis 智能指数排序，辅以代码 / Agent 指数与 Design Arena Elo。</li>
+<li>点任意行 → 跳到本机搜索同名渠道，由你自己挑渠道（<strong>不做自动匹配</strong>，避免把榜单的模型错配到你本地的另一个渠道）。</li>
+<li>每日自动同步，可手动刷新；离线时展示本地缓存并明确标注。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">版本更新提示</h3><a id="user-content-版本更新提示" class="anchor" aria-label="Permalink: 版本更新提示" href="#版本更新提示"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">顶栏有一枚「检查更新」按钮，点一下就会去问 GitHub 有没有新版本。</p>
+<p dir="auto">按下后按钮立刻变成「正在检查更新…」并转圈；请求返回后弹一条提示把结果说清楚：</p>
+<ul dir="auto">
+<li><strong>发现新版本</strong> → 提示「发现新版本 x.y.z，点击查看」，按钮同时变成蓝色胶囊 <code>有新版本 x.y.z</code>，点击直达该 release 页面。</li>
+<li><strong>已是最新</strong> → 提示「已是最新版本 x.y.z」。带上版本号是有意的：它证明检查确实跑过并拿到了真实结果，
+而不是没反应。</li>
+<li><strong>检测不到时如实说检测不到</strong> → 提示「无法确认是否有新版本 · 原因」。这一点是刻意的：<code>hasUpdate</code> 是三态
+—— <code>true</code> / <code>false</code> / <strong><code>null</code>（未知）</strong>，网络不通、GitHub 限流、tag 无法解析时一律是 <code>null</code>，
+<strong>绝不会把「没查到」显示成「已是最新」</strong>。理由和测速那条一样：一句没验证过的「你已经是最新的」，
+和编造一个 TPS 数字是同一种谎。</li>
+</ul>
+<p dir="auto"><strong>三种情况都必须有可见反馈。</strong> 这是 1.1.1 修掉的问题：1.1.0 的按钮确实会发请求、也确实拿到了结果，
+但界面上什么都不变 —— 除非恰好有新版本，于是「已是最新」和「无法确认」从用户视角看都是「按钮坏了」。</p>
+<p dir="auto">工程上守两条纪律：</p>
+<ul dir="auto">
+<li><strong>不拖慢面板</strong>：<code>GET /update</code> 只读本地缓存并立刻返回，刷新在后台进行；只有你手点按钮
+（<code>POST /update/check</code>）才会等待网络。</li>
+<li><strong>不滥用配额</strong>：结果缓存 6 小时，并发调用共享同一个在途请求，手动检查另有 30 秒冷却 ——
+GitHub 未认证接口每小时每 IP 只给 60 次。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">15 语言界面</h3><a id="user-content-15-语言界面" class="anchor" aria-label="Permalink: 15 语言界面" href="#15-语言界面"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">English / 中文 / हिन्दी / Español / Français / العربية / বাংলা / Português / Русский / اردو / Bahasa Indonesia / Deutsch / 日本語 / 한국어 / Türkçe</p>
+<ul dir="auto">
+<li>顶部地球图标切换，选择持久化到 <code>localStorage</code>。</li>
+<li>阿拉伯语 / 乌尔都语自动 RTL。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">推理档位 FX</h3><a id="user-content-推理档位-fx" class="anchor" aria-label="Permalink: 推理档位 FX" href="#推理档位-fx"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>官方菜单「推理等级」行滑条：拖动渐变填充、星尘粒子、Max 档紫边辉光。</li>
+<li>档位切换瞬间原生芯片上的一次性能量闪动。</li>
+<li>尊重 <code>prefers-reduced-motion</code>。</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">安装</h2><a id="user-content-安装" class="anchor" aria-label="Permalink: 安装" href="#安装"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">需要 <strong>DSH 与 Node.js ≥ 20</strong>。</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# 装进 web profile（最常用）
+dsh plugin --profile web add @cuillaui/dsh-model-master
+
+# 或装进你自己创建的 profile
+dsh plugin --profile &lt;your-profile&gt; add @cuillaui/dsh-model-master"><pre><span class="pl-c"><span class="pl-c">#</span> 装进 web profile（最常用）</span>
+dsh plugin --profile web add @cuillaui/dsh-model-master
+
+<span class="pl-c"><span class="pl-c">#</span> 或装进你自己创建的 profile</span>
+dsh plugin --profile <span class="pl-k">&lt;</span>your-profile<span class="pl-k">&gt;</span> add @cuillaui/dsh-model-master</pre></div>
+<p dir="auto"><code>dsh plugin</code> 会把 pnpm 转发到 profile 目录里执行，然后把本包声明的 bundle patch（<code>cordis.patch.yml</code>）应用上去。装完<strong>重启 DSH</strong>（或让 HMR 自行重载）。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">从源码安装</h3><a id="user-content-从源码安装" class="anchor" aria-label="Permalink: 从源码安装" href="#从源码安装"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/CuillaUI/dsh-model-master.git
+cd dsh-model-master
+npm install
+dsh plugin --profile web add ."><pre>git clone https://github.com/CuillaUI/dsh-model-master.git
+<span class="pl-c1">cd</span> dsh-model-master
+npm install
+dsh plugin --profile web add <span class="pl-c1">.</span></pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">卸载</h3><a id="user-content-卸载" class="anchor" aria-label="Permalink: 卸载" href="#卸载"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="dsh plugin --profile web remove dsh-model-master"><pre>dsh plugin --profile web remove dsh-model-master</pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">使用</h2><a id="user-content-使用" class="anchor" aria-label="Permalink: 使用" href="#使用"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打开面板</td>
+<td>点输入框的模型按钮；已选模型时点原生菜单里的「模型」</td>
+</tr>
+<tr>
+<td>搜索</td>
+<td>直接输入模型名 / 提供商 / 推理模式</td>
+</tr>
+<tr>
+<td>测速单个模型</td>
+<td>行尾「测」按钮</td>
+</tr>
+<tr>
+<td>批量测速</td>
+<td>工具栏「测速 (N)」</td>
+</tr>
+<tr>
+<td>智能优选</td>
+<td>工具栏「优选 · …」，在<strong>当前作用域</strong>内挑综合最优</td>
+</tr>
+<tr>
+<td>看榜单</td>
+<td>顶部 TOP100</td>
+</tr>
+<tr>
+<td>换语言 / 主题</td>
+<td>顶栏地球图标 / 明暗图标</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">面板内键盘：<code>/</code> 聚焦搜索，<code>Esc</code> 关闭，方向键在列表里移动。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">设计原则：绝不给假数据</h2><a id="user-content-设计原则绝不给假数据" class="anchor" aria-label="Permalink: 设计原则：绝不给假数据" href="#设计原则绝不给假数据"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">这个插件在 v1.4 之后做过一次彻底的自我纠正，规则现在写死在代码里：</p>
+<ul dir="auto">
+<li><strong>测速结果只由服务端产出。</strong> 浏览器永远不写数字。历史上曾经有过基于模型名猜出来的 "gateway-ping" 估算值，那些条目启动了就会<strong>被自动清除</strong>（<code>loadResults()</code> 里的 purged 逻辑），旧的写入端点在服务端已经删掉。</li>
+<li><strong>失败就是失败。</strong> 测速失败不会伪造一个看起来还行的 TPS；榜单抓不到就显示缓存并标注为离线。</li>
+<li><strong>榜单只按真实字段建行。</strong> 没有任何 benchmark 分数的模型直接不进榜（见 <code>buildLeaderboardFromOpenRouter()</code> 与 <code>tests/leaderboard.test.js</code>）。</li>
+<li><strong>可审计。</strong> 每次测速结果附带输出样本片段（<code>sample</code>，最多 120 字符）与 token 数来源（<code>tokensFromUsage</code>），以及实际下发的推理档位（<code>reasoningEffort</code>）。</li>
+<li><strong>测速不受档位干扰。</strong> 探针会通过 <code>prepareCall</code> 的 <code>configure</code> 回调，把推理档位显式钉在该模型<strong>最低</strong>的一档 —— 否则 DSH 会沿用会话当前档位（常常是 <code>high</code>），推理模型先"想"一大段，TTFT 被拉长、TPS 被压低，测出来的是档位的速度而不是模型的速度。</li>
+<li><strong>版本检查同样不猜。</strong> <code>hasUpdate</code> 是三态 <code>true</code> / <code>false</code> / <code>null</code>，网络失败或 tag 无法解析时是 <code>null</code>，
+界面显示「无法确认是否有新版本」而不是「已是最新」。一句没验证过的"你是最新的"，和编造一个 TPS 数字是同一种谎。</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">配置</h2><a id="user-content-配置" class="anchor" aria-label="Permalink: 配置" href="#配置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">插件后端把数据放在 <code>$DSH_HOME/model-master/</code>（默认 <code>~/.dsh/model-master/</code>）：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leaderboard-cache.json</code></td>
+<td>榜单快照，含 <code>updatedAt</code> / <code>surveyDate</code> / <code>sourceKind</code> / <code>models</code></td>
+</tr>
+<tr>
+<td><code>benchmark-results.json</code></td>
+<td>本机测速结果，键为 <code>provider:model</code></td>
+</tr>
+<tr>
+<td><code>update-check.json</code></td>
+<td>上次版本检查结果，含 <code>checkedAt</code> / <code>latest</code> / <code>hasUpdate</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">没有 API key、没有硬编码路径 —— 全部由 DSH 环境动态解析。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">数据与隐私</h2><a id="user-content-数据与隐私" class="anchor" aria-label="Permalink: 数据与隐私" href="#数据与隐私"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>不收集任何遥测。</strong> 没有分析、没有上报。</p>
+</li>
+<li>
+<p dir="auto"><strong>不出本机。</strong> 每个 HTTP 路由都有 loopback 围栏（<code>isAuthorized()</code>）：只接受 <code>localhost</code> / <code>127.0.0.1</code> / <code>::1</code> 的 Host，并校验 <code>Origin</code>。<code>localhost.evil.com</code> 这类前缀伪造会被拒绝。</p>
+</li>
+<li>
+<p dir="auto"><strong>第一个对外请求</strong>是拉取 <code>https://openrouter.ai/api/v1/models</code>（榜单数据源），带 10 秒超时，且有去重 + 频率限制，不会变成 RPC 风暴。</p>
+</li>
+<li>
+<p dir="auto"><strong>版本检查会用到两个地址</strong>，按顺序尝试，<strong>任一个成功即停止</strong>：</p>
+<ol dir="auto">
+<li><code>GET https://api.github.com/repos/NEETnina/dsh-model-master/releases/latest</code> —— 公开接口，信息最全（含发布说明与日期），但未认证配额只有每小时每 IP 60 次。</li>
+<li><code>GET https://github.com/NEETnina/dsh-model-master/releases/latest</code> —— 纯网页 302，<strong>不走 API、无配额、无需认证</strong>，只从 <code>Location</code> 头里读出版本号。</li>
+</ol>
+<p dir="auto">为什么要有第二个：实测中 <code>api.github.com</code> 会在网络受限时返回 <strong>404</strong>，而该 release 通过普通 HTTPS 完全可达 ——
+只靠 API 的话，用户会看到「无法确认是否有新版本」，而问题其实出在链路上。<strong>API 的 404 不再被当作最终结论</strong>，
+而是由第二个源来证实或推翻。第二个源拿不到发布说明与日期，这两项就如实留空，不猜。</p>
+<p dir="auto">第二个源经 GitHub 网页 CDN，<strong>可能比 API 滞后几分钟</strong>（实测刚发版后 API 已是 v1.1.2、网页重定向仍是 v1.1.1）。
+滞后只会少报、不会凭空造出一个不存在的更新，最坏结果是晚一点通知；因此它的结果按 <strong>1 小时</strong>过期
+（API 结果是 6 小时），好让权威源尽早被重新询问。</p>
+<p dir="auto">两者都不带任何标识信息，不发送本机版本号，无查询参数，都带 10 秒超时。结果缓存默认 6 小时，
+并发共享在途请求，手动检查另有 30 秒冷却。<strong>都只读</strong>，不写、不上报、不追踪。</p>
+</li>
+<li>
+<p dir="auto">测速请求走 DSH <strong>自己的</strong> LLM provider 运行时，插件本身<strong>不接触、不存储、不打印任何密钥</strong>。</p>
+</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">HTTP API</h2><a id="user-content-http-api" class="anchor" aria-label="Permalink: HTTP API" href="#http-api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">所有路由挂在 <code>/api/model-master</code>，仅限本机访问。</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/catalog</code></td>
+<td>提供商与模型目录 + DSH 持久化的默认选择</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/leaderboard</code></td>
+<td>榜单快照；过旧时后台刷新</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/leaderboard/refresh</code></td>
+<td>强制同步（10s 冷却）</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/update</code></td>
+<td>版本检查结果（读缓存，过旧时后台刷新）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/update/check</code></td>
+<td>立即检查更新（30s 冷却）</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/results</code></td>
+<td>本机测速结果</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/results/clear</code></td>
+<td>清一条（<code>{key}</code>）或全部（<code>{}</code>）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/probe</code></td>
+<td>真实测速：<code>{provider, model, samples?}</code>，<code>samples</code> 1–5</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><code>/update</code> 返回示例（<strong><code>hasUpdate</code> 是三态</strong>，见下）：</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{
+  &quot;current&quot;: &quot;1.0.0&quot;,
+  &quot;latest&quot;: &quot;1.1.0&quot;,
+  &quot;hasUpdate&quot;: true,
+  &quot;releaseUrl&quot;: &quot;https://github.com/NEETnina/dsh-model-master/releases/tag/v1.1.0&quot;,
+  &quot;releaseNotes&quot;: &quot;首个公开版本…&quot;,
+  &quot;publishedAt&quot;: 1761536000000,
+  &quot;sourceKind&quot;: &quot;live&quot;,
+  &quot;error&quot;: null,
+  &quot;checkedAt&quot;: 1761536000000,
+  &quot;stale&quot;: false
+}"><pre>{
+  <span class="pl-ent">"current"</span>: <span class="pl-s"><span class="pl-pds">"</span>1.0.0<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"latest"</span>: <span class="pl-s"><span class="pl-pds">"</span>1.1.0<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"hasUpdate"</span>: <span class="pl-c1">true</span>,
+  <span class="pl-ent">"releaseUrl"</span>: <span class="pl-s"><span class="pl-pds">"</span>https://github.com/NEETnina/dsh-model-master/releases/tag/v1.1.0<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"releaseNotes"</span>: <span class="pl-s"><span class="pl-pds">"</span>首个公开版本…<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"publishedAt"</span>: <span class="pl-c1">1761536000000</span>,
+  <span class="pl-ent">"sourceKind"</span>: <span class="pl-s"><span class="pl-pds">"</span>live<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"error"</span>: <span class="pl-c1">null</span>,
+  <span class="pl-ent">"checkedAt"</span>: <span class="pl-c1">1761536000000</span>,
+  <span class="pl-ent">"stale"</span>: <span class="pl-c1">false</span>
+}</pre></div>
+<p dir="auto"><code>/probe</code> 返回示例：</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{
+  &quot;success&quot;: true,
+  &quot;provider&quot;: &quot;deepseek&quot;,
+  &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+  &quot;ttft&quot;: 412,
+  &quot;tps&quot;: 68,
+  &quot;score&quot;: 760,
+  &quot;tokens&quot;: 20,
+  &quot;tokensFromUsage&quot;: true,
+  &quot;reasoningEffort&quot;: &quot;low&quot;,
+  &quot;totalDuration&quot;: 705,
+  &quot;testedAt&quot;: 1761536000000,
+  &quot;sample&quot;: &quot;1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20&quot;,
+  &quot;sampleLength&quot;: 51
+}"><pre>{
+  <span class="pl-ent">"success"</span>: <span class="pl-c1">true</span>,
+  <span class="pl-ent">"provider"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"model"</span>: <span class="pl-s"><span class="pl-pds">"</span>deepseek-v4-flash<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"ttft"</span>: <span class="pl-c1">412</span>,
+  <span class="pl-ent">"tps"</span>: <span class="pl-c1">68</span>,
+  <span class="pl-ent">"score"</span>: <span class="pl-c1">760</span>,
+  <span class="pl-ent">"tokens"</span>: <span class="pl-c1">20</span>,
+  <span class="pl-ent">"tokensFromUsage"</span>: <span class="pl-c1">true</span>,
+  <span class="pl-ent">"reasoningEffort"</span>: <span class="pl-s"><span class="pl-pds">"</span>low<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"totalDuration"</span>: <span class="pl-c1">705</span>,
+  <span class="pl-ent">"testedAt"</span>: <span class="pl-c1">1761536000000</span>,
+  <span class="pl-ent">"sample"</span>: <span class="pl-s"><span class="pl-pds">"</span>1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"sampleLength"</span>: <span class="pl-c1">51</span>
+}</pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">开发</h2><a id="user-content-开发" class="anchor" aria-label="Permalink: 开发" href="#开发"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm test          # node --test tests/
+npm run format    # prettier --write
+npm run format:check"><pre>npm <span class="pl-c1">test</span>          <span class="pl-c"><span class="pl-c">#</span> node --test tests/</span>
+npm run format    <span class="pl-c"><span class="pl-c">#</span> prettier --write</span>
+npm run format:check</pre></div>
+<p dir="auto">测试覆盖四块：</p>
+<ul dir="auto">
+<li><code>tests/leaderboard.test.js</code> — 榜单构建纯函数（排序、截断、价格换算、变体过滤）。</li>
+<li><code>tests/probe.test.js</code> — 测速档位选择（永远选最低档，绝不继承宿主默认档位）。</li>
+<li><code>tests/contract.test.js</code> — 前后端线协议：客户端调用的每条路由服务端都答得出，<code>sourceKind</code> 三态对齐，loopback 围栏拒绝 <code>localhost.evil.com</code> 这类伪造，路由 disposer 确实交给了 <code>ctx.effect</code>。</li>
+<li><code>tests/smoke.test.js</code> — <strong>导入期冒烟测试</strong>：用最小 DOM/React 桩执行 <code>client.js</code> 的真实 factory，断言它能 materialize、导出 <code>apply</code>/<code>inject</code>/<code>name</code>、注入样式，并校验 15 份词典键集一致、持久化语言真的被还原。</li>
+</ul>
+<p dir="auto">最后一条是重点：这个插件是 <code>window.__ModuleLoader__.load({id, factory})</code> 形式，factory 里任何一处抛错都发生在<strong>渲染之前</strong>，会直接连累整个 Web 启动（黑屏）。所以每次改动都必须跑它。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">发布</h2><a id="user-content-发布" class="anchor" aria-label="Permalink: 发布" href="#发布"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">这个包是 <strong>DSH 组合包（bundle）</strong>，不是应用。它靠 <code>dsh.bundle.patch</code> 挂载一行，没有独立的 CLI。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">分发方式</h3><a id="user-content-分发方式" class="anchor" aria-label="Permalink: 分发方式" href="#分发方式"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">三种，按推荐顺序：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>用户侧命令</th>
+<th>需要构建授权</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>npm</strong></td>
+<td><code>dsh plugin --profile web add dsh-model-master</code></td>
+<td>否（预构建产物）</td>
+</tr>
+<tr>
+<td><strong>tarball</strong></td>
+<td><code>dsh plugin --profile web add ./dsh-model-master-1.1.2.tgz</code></td>
+<td>否（预构建产物）</td>
+</tr>
+<tr>
+<td><strong>git</strong></td>
+<td><code>dsh plugin --profile web add github:NEETnina/dsh-model-master</code></td>
+<td><strong>是</strong>（拉的是源码，pnpm 需授权 build 脚本）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">因为本仓库是纯 JS、无构建步骤，git 安装虽然能跑，但<strong>推荐 npm 或 tarball</strong> —— 用户不必授予任何安装期脚本权限。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">发布到 npm</h3><a id="user-content-发布到-npm" class="anchor" aria-label="Permalink: 发布到 npm" href="#发布到-npm"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> <strong>先确认 registry 是官方源。</strong> 国内机器常把 <code>registry</code> 指向镜像（如 <code>registry.npmmirror.com</code>），
+那是<strong>只读的下载加速镜像</strong>，能装包但<strong>不能发包</strong>，<code>npm publish</code> 会直接失败；
+而 <code>npm login</code> 还会把你带到镜像站自己的账号页——那个账号和 npm 发包毫无关系。</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm config get registry        # 应当是 https://registry.npmjs.org/"><pre>npm config get registry        <span class="pl-c"><span class="pl-c">#</span> 应当是 https://registry.npmjs.org/</span></pre></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm test                          # 必须先全绿
+npm pack --dry-run                # 确认打出的文件清单
+npm version patch                 # 或 minor / major
+npm publish --access public --registry=https://registry.npmjs.org"><pre>npm <span class="pl-c1">test</span>                          <span class="pl-c"><span class="pl-c">#</span> 必须先全绿</span>
+npm pack --dry-run                <span class="pl-c"><span class="pl-c">#</span> 确认打出的文件清单</span>
+npm version patch                 <span class="pl-c"><span class="pl-c">#</span> 或 minor / major</span>
+npm publish --access public --registry=https://registry.npmjs.org</pre></div>
+<p dir="auto"><code>--registry</code> 显式指定官方源，可以覆盖本地镜像配置，不改动你的全局设置。</p>
+<p dir="auto">清单里必须为真的三件事，<code>npm publish</code> 不会替你检查：</p>
+<ul dir="auto">
+<li><code>engines.dsh</code> —— 声明兼容的 DSH 范围。<strong>省略等于对任何 DSH 版本都不设限</strong>，DSH 会无条件放行。本包声明为 <code>&gt;=0.2.0 &lt;0.3.0</code>。
+注意 DSH 的校验走 <code>semver.satisfies(range, { includePrerelease: true })</code>，所以 <code>&gt;=0.2.0 &lt;0.3.0</code> 能正常接受 <code>0.2.1-rc.2</code> 这类预发布版本。</li>
+<li><code>dsh.bundle.patch</code> —— 指向真实存在的 patch 文件，缺失会让安装直接失败。</li>
+<li><code>icon</code> —— 顶层的 <code>icon</code> 字段（本包为 <code>./icon.svg</code>，≤ 256 KiB）。<strong>只把 icon.svg 打进包里、不写这个字段，读取方是找不到它的。</strong></li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">进插件市场（可选）</h3><a id="user-content-进插件市场可选" class="anchor" aria-label="Permalink: 进插件市场（可选）" href="#进插件市场可选"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">DSH <strong>没有官方市场</strong>。用户可以在 Plugins 页面打开实验特性 <em>Custom plugin indexes</em>，自行添加索引源。</p>
+<p dir="auto">索引是<strong>一个 UTF-8 JSON 文件</strong>，放任意静态托管（GitHub Pages 等）即可：</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{
+  &quot;format&quot;: 1,
+  &quot;title&quot;: { &quot;en&quot;: &quot;My DSH plugins&quot;, &quot;zh&quot;: &quot;我的 DSH 插件&quot; },
+  &quot;plugins&quot;: [
+    {
+      &quot;name&quot;: &quot;dsh-model-master&quot;,
+      &quot;title&quot;: &quot;模型选择大师&quot;,
+      &quot;icon&quot;: &quot;icons/model-master.svg&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;version&quot;: &quot;1.1.2&quot;,
+          &quot;publishTimestamp&quot;: 1761536000,
+          &quot;source&quot;: { &quot;type&quot;: &quot;npm&quot; },
+          &quot;engines&quot;: { &quot;dsh&quot;: &quot;&gt;=0.2.0 &lt;0.3.0&quot; }
+        }
+      ]
+    }
+  ]
+}"><pre>{
+  <span class="pl-ent">"format"</span>: <span class="pl-c1">1</span>,
+  <span class="pl-ent">"title"</span>: { <span class="pl-ent">"en"</span>: <span class="pl-s"><span class="pl-pds">"</span>My DSH plugins<span class="pl-pds">"</span></span>, <span class="pl-ent">"zh"</span>: <span class="pl-s"><span class="pl-pds">"</span>我的 DSH 插件<span class="pl-pds">"</span></span> },
+  <span class="pl-ent">"plugins"</span>: [
+    {
+      <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>dsh-model-master<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"title"</span>: <span class="pl-s"><span class="pl-pds">"</span>模型选择大师<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"icon"</span>: <span class="pl-s"><span class="pl-pds">"</span>icons/model-master.svg<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"versions"</span>: [
+        {
+          <span class="pl-ent">"version"</span>: <span class="pl-s"><span class="pl-pds">"</span>1.1.2<span class="pl-pds">"</span></span>,
+          <span class="pl-ent">"publishTimestamp"</span>: <span class="pl-c1">1761536000</span>,
+          <span class="pl-ent">"source"</span>: { <span class="pl-ent">"type"</span>: <span class="pl-s"><span class="pl-pds">"</span>npm<span class="pl-pds">"</span></span> },
+          <span class="pl-ent">"engines"</span>: { <span class="pl-ent">"dsh"</span>: <span class="pl-s"><span class="pl-pds">"</span>&gt;=0.2.0 &lt;0.3.0<span class="pl-pds">"</span></span> }
+        }
+      ]
+    }
+  ]
+}</pre></div>
+<p dir="auto">要点：</p>
+<ul dir="auto">
+<li><code>publishTimestamp</code> 是 <strong>Unix 秒</strong>，不是毫秒。</li>
+<li>相对 <code>icon</code> 按索引 URL 解析，所以 <code>index.json</code> 和 <code>icons/</code> 放在同一目录最省事。</li>
+<li><code>engines.dsh</code> 要与包自身一致 —— 市场只是展示，安装时 DSH 还会再校验一次。</li>
+<li><code>source</code> 也可以指向 git：<code>{ "type": "git", "url": "https://…", "commit": "&lt;40 位 sha&gt;", "path": "packages/foo" }</code>。</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">发布前自检清单</h3><a id="user-content-发布前自检清单" class="anchor" aria-label="Permalink: 发布前自检清单" href="#发布前自检清单"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="node --check index.js &amp;&amp; node --check client.js
+npm test                                   # 25 项全绿
+npm run format:check
+npm pack --dry-run                         # 确认文件清单（含 README / LICENSE / icon / assets）
+node -e &quot;JSON.parse(require('fs').readFileSync('package.json','utf8'))&quot;"><pre>node --check index.js <span class="pl-k">&amp;&amp;</span> node --check client.js
+npm <span class="pl-c1">test</span>                                   <span class="pl-c"><span class="pl-c">#</span> 25 项全绿</span>
+npm run format:check
+npm pack --dry-run                         <span class="pl-c"><span class="pl-c">#</span> 确认文件清单（含 README / LICENSE / icon / assets）</span>
+node -e <span class="pl-s"><span class="pl-pds">"</span>JSON.parse(require('fs').readFileSync('package.json','utf8'))<span class="pl-pds">"</span></span></pre></div>
+<p dir="auto">外加两件事人工确认：</p>
+<ol dir="auto">
+<li>
+<p dir="auto"><code>package.json</code> 里的 <code>repository</code> / <code>homepage</code> / <code>bugs</code> 指向真实的仓库地址（本仓库已填好）。</p>
+</li>
+<li>
+<p dir="auto">起一个 throwaway profile 装一次真的：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="dsh plugin --profile smoke add ./dsh-model-master-1.1.2.tgz
+dsh --profile smoke --dump-config | grep dsh-model-master"><pre>dsh plugin --profile smoke add ./dsh-model-master-1.1.2.tgz
+dsh --profile smoke --dump-config <span class="pl-k">|</span> grep dsh-model-master</pre></div>
+<p dir="auto">能 dump 出 <code># == dsh-model-master</code> 这一层，就说明 manifest 被接受、layer 正确组合。</p>
+</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">收录到 awesome-dsh-plugin</h3><a id="user-content-收录到-awesome-dsh-plugin" class="anchor" aria-label="Permalink: 收录到 awesome-dsh-plugin" href="#收录到-awesome-dsh-plugin"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">社区清单 <a href="https://github.com/awesome-dsh-plugin/awesome-dsh-plugin">awesome-dsh-plugin</a> 同时是 dsh-market 的数据源，值得提交。</p>
+<p dir="auto"><strong>它要求的不是改 README，而是新增一个文件</strong>：<code>data/plugins/&lt;owner&gt;__&lt;repo&gt;.yml</code>（两个下划线）。README 由脚本生成，合并后自动重建。</p>
+<p dir="auto">完整提交说明（分类依据、CI 会查什么、描述准确性要求、可选字段的坑）见
+<a href="https://github.com/CuillaUI/dsh-model-master/blob/main/docs/SUBMIT-awesome-dsh-plugin.md"><code>docs/SUBMIT-awesome-dsh-plugin.md</code></a>，条目模板见
+<a href="https://github.com/CuillaUI/dsh-model-master/blob/main/docs/awesome-entry.example.yml"><code>docs/awesome-entry.example.yml</code></a>。</p>
+<p dir="auto">提 PR 前必须完成的三件事：</p>
+<ol dir="auto">
+<li>仓库创建满 <strong>1 天</strong>（CI 硬门槛，自动检查）。</li>
+<li>给仓库打上 <a href="https://github.com/topics/dsh-plugin"><strong><code>dsh-plugin</code></strong></a> topic。</li>
+<li><code>package.json</code> 的 <code>repository</code> 指回本仓库（决定 npm 包能否与条目自动关联）。</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">兼容性</h2><a id="user-content-兼容性" class="anchor" aria-label="Permalink: 兼容性" href="#兼容性"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>DSH</strong>：<code>@deepseek-ai/dsh</code> 0.2.x。客户端 <code>dsh.client.platform = "web"</code>，服务端 <code>inject: ['llm']</code>。</li>
+<li><strong>Node.js</strong>：≥ 20（用到全局 <code>fetch</code>、<code>node:test</code>）。</li>
+<li><strong>浏览器</strong>：任意现代浏览器。样式依赖 DSH 主题令牌 <code>--dsw-*</code>，深浅色自动跟随。</li>
+</ul>
+<p dir="auto">客户端额外声明 <code>slots</code> / <code>sessions</code> / <code>remote</code> / <code>remote.session</code> / <code>modelDirectories</code> 五个服务 —— 这是 Cordis 的硬性要求：服务访问跟着<strong>调用方 ctx</strong> 走，<code>remote.session</code> 没声明的话目录解析会直接抛错（真机事故过）。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">致谢与许可</h2><a id="user-content-致谢与许可" class="anchor" aria-label="Permalink: 致谢与许可" href="#致谢与许可"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">原作者</h3><a id="user-content-原作者" class="anchor" aria-label="Permalink: 原作者" href="#原作者"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">本项目最初由 <a href="https://github.com/NEETnina">NEETnina</a> 创建并维护。
+<a href="https://github.com/CuillaUI">CuillaUI</a> 在此基础上 fork 并进行了界面改造。
+感谢 NEETnina 提供的原始代码与架构设计。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">第三方代码</h3><a id="user-content-第三方代码" class="anchor" aria-label="Permalink: 第三方代码" href="#第三方代码"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>client.js</code> 中的推理档位滑条模块（<code>EffortFX</code>）由以下项目移植：</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>次序</th>
+<th>项目</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接来源</td>
+<td><a href="https://github.com/Bai-2008/dsh-better-panel">Bai-2008/dsh-better-panel</a></td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>上游</td>
+<td><a href="https://github.com/Microqian2th/dsh-codex-effort-slider">Microqian2th/dsh-codex-effort-slider</a></td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">两家项目的版权声明已并入 <a href="https://github.com/CuillaUI/dsh-model-master/blob/main/LICENSE">LICENSE</a>。涵盖范围、移植对照与相对上游的修改见
+<a href="https://github.com/CuillaUI/dsh-model-master/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a>。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">本项目原创</h3><a id="user-content-本项目原创" class="anchor" aria-label="Permalink: 本项目原创" href="#本项目原创"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">NEETnina 原版：Spotlight 模型面板、TTFT/TPS 流式测速、百强榜、15 语言界面、防顶掉备用入口。</p>
+<p dir="auto">CuillaUI fork 改造：ViNote 2.0「Porcelain &amp; Prism」界面皮肤、列表弹簧动态化、
+模态顶部让出原生标题栏、右键隐藏模型/分组、测速不通模型折叠、头部精简、页脚版本号。</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">宿主</h3><a id="user-content-宿主" class="anchor" aria-label="Permalink: 宿主" href="#宿主"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-ai/deepseek-harness</a>。本插件仅使用其公开接口：
+槽位注册、<code>modelDirectories</code> 服务、语义 DOM 锚点。</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">许可证</h2><a id="user-content-许可证" class="anchor" aria-label="Permalink: 许可证" href="#许可证"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://github.com/CuillaUI/dsh-model-master/blob/main/LICENSE">MIT</a>（含本项目与两个上游的版权行）</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">插件市场收录声明</h2><a id="user-content-插件市场收录声明" class="anchor" aria-label="Permalink: 插件市场收录声明" href="#插件市场收录声明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project authorizes <a href="https://dsh-plugin.org/" rel="nofollow">DSH Plugin</a> to list this repository and display its plugin information.</p>
+</article></div></div>
+        </div>
+      </div>
+      <footer class="site-foot">
+        <label class="theme-select">
+          <select id="theme-select" aria-label="外观主题">
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+            <option value="system">自动</option>
+          </select>
+        </label><span>CuillaUI · v1.27.19</span>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

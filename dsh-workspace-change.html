@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f5f7" />
+  <title>dsh-workspace-change · CuillaUI 项目</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sindresorhus/github-markdown-css@main/github-markdown-light.css" />
+  <link rel="stylesheet" href="assets/vinote-theme.css" />
+  <style>
+/* 项目详情页：README 正文容器 */
+.readme-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:8px; }
+.readme-head h1 { margin:0; }
+.readme-sub { color:var(--ink-2); font-size:15px; margin:0 0 20px; max-width:760px; }
+.readme-actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 28px; }
+.readme-body { max-width:980px; }
+.readme-frame { background:var(--card); border:1px solid var(--line); border-radius:var(--radius-card);
+  box-shadow:var(--shadow-card); padding:clamp(18px,3vw,34px); overflow-x:auto; }
+.readme-frame .markdown-body { background:transparent; color:var(--ink); font-size:14.5px; line-height:1.65; }
+.readme-frame .markdown-body img { max-width:100%; height:auto; }
+.readme-frame .markdown-body table { display:block; width:max-content; max-width:100%; overflow:auto; }
+.readme-frame .markdown-body a { color:var(--brand); }
+.readme-frame .markdown-body h1,.readme-frame .markdown-body h2 { border-bottom:1px solid var(--line); padding-bottom:.3em; }
+.readme-frame .markdown-body pre { background:var(--paper-2); border-radius:12px; padding:14px 16px; overflow:auto; }
+.readme-frame .markdown-body code { font-family:var(--font-mono); }
+/* markdown-body 自带浅色文字色，深色主题下需要反转 */
+:root[data-theme="dark"] .readme-frame .markdown-body { color:var(--ink); }
+:root[data-theme="dark"] .readme-frame .markdown-body table tr { background:transparent; border-color:var(--line); }
+:root[data-theme="dark"] .readme-frame .markdown-body table th,
+:root[data-theme="dark"] .readme-frame .markdown-body table td { border-color:var(--line); }
+</style>
+</head>
+<body data-page="project-dsh-workspace-change">
+  <div class="ambient" aria-hidden="true"><div class="ambient-blob ambient-a"></div><div class="ambient-blob ambient-b"></div><div class="ambient-blob ambient-c"></div></div>
+  <!-- 后台管理入口：固定在页面右上角 -->
+  <a class="admin-link" href="https://github.com/CuillaUI/CuillaUI.github.io/settings/pages" target="_blank" rel="noopener noreferrer" title="后台管理"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>后台管理</a>
+  <div class="app-shell">
+    <main class="main">
+      <div class="page">
+        <div class="eyebrow hue-project">Project · 项目详情</div>
+        <div class="readme-head">
+          <h1 class="display page-title text-spectrum" style="font-size:clamp(30px,4vw,44px);background:linear-gradient(100deg,var(--hue,var(--brand)),#b8669a,var(--hue,var(--brand)));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">dsh-workspace-change</h1>
+          <span class="chip hue-project">JavaScript</span><span class="chip">★ 0</span>
+        </div>
+        <p class="readme-sub">DSH 工作区插件：按活动自动排序、每个工作区保存会话默认值，并加上右键菜单快捷操作。 · 话题：dsh-plugin</p>
+        <div class="readme-actions">
+          <a href="https://github.com/CuillaUI/dsh-workspace-change" class="btn btn-primary" target="_blank" rel="noopener noreferrer">前往真实公开仓库 →</a>
+          <a href="projects.html" class="btn btn-ink">← 返回项目列表</a>
+        </div>
+        <div class="readme-body">
+          <div class="section-label">说明文件 · README.md</div>
+          <div class="readme-frame markdown-body"><div id="readme" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><markdown-accessiblity-table><table>
+  <tbody>
+  <tr>
+    <th>display_name</th>
+    <td>DSH 工作区统一设置插件</td>
+  </tr>
+  <tr>
+    <th>display_name_en</th>
+    <td>DSH Workspace Change</td>
+  </tr>
+  <tr>
+    <th>description_zh</th>
+    <td>DSH 工作区插件：按活跃度自动排序工作区（子目录活跃度上卷），支持每工作区默认设置与右键设置入口。</td>
+  </tr>
+  <tr>
+    <th>description_en</th>
+    <td>Sorts DSH workspaces by activity with child activity rolled up, plus per-workspace defaults and a right-click settings shortcut.</td>
+  </tr>
+  <tr>
+    <th>author</th>
+    <td>CuillaUI</td>
+  </tr>
+  <tr>
+    <th>homepage</th>
+    <td>cuillaui.github.io</td>
+  </tr>
+  </tbody>
+</table></markdown-accessiblity-table>
+
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">DSH Workspace Change</h1><a id="user-content-dsh-workspace-change" class="anchor" aria-label="Permalink: DSH Workspace Change" href="#dsh-workspace-change"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-workspace-change/blob/main/docs/images/00-banner.png"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-workspace-change/main/docs/images/00-banner.png" alt="功能总览" style="max-width: 100%;"></a></p>
+<p dir="auto">DSH（DeepSeek Harness）工作区统一设置插件：<strong>一个插件管完整个工作区</strong>——自动排序 + 每工作区会话默认设置 + 右键直入。</p>
+<p dir="auto">社区插件，非 DeepSeek AI 官方产品。</p>
+<p dir="auto"><a href="https://github.com/CuillaUI/dsh-workspace-change/blob/main/README.en.md">English</a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">界面预览</h2><a id="user-content-界面预览" class="anchor" aria-label="Permalink: 界面预览" href="#界面预览"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/CuillaUI/dsh-workspace-change/blob/main/docs/images/03-screenshots-gallery.png"><img src="https://raw.githubusercontent.com/CuillaUI/dsh-workspace-change/main/docs/images/03-screenshots-gallery.png" alt="五张界面截图" style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">功能</h2><a id="user-content-功能" class="anchor" aria-label="Permalink: 功能" href="#功能"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">工作区自动排序（活跃度驱动）</h3><a id="user-content-工作区自动排序活跃度驱动" class="anchor" aria-label="Permalink: 工作区自动排序（活跃度驱动）" href="#工作区自动排序活跃度驱动"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>工作区排序</strong>：按"活跃度"倒序——排序键 = <code>max(工作区创建时间, 区内最新会话活动时间)</code>，并且<strong>按磁盘路径推导的父目录会累加所有子目录工作区的活跃度</strong>（子目录里聊得热闹，父目录随之升顶；如 <code>D:\Programs\agent-skill\dsh-workspace-change</code> 活跃会带动 <code>agent-skill</code>）。最新创建或最新会话活动的工作区自动排最上面（"工作区旧但会话新"同样置顶）</li>
+<li><strong>空白占位不算活跃</strong>：DSH 新建的 blank 空白会话只作占位，不参与工作区活跃度计算</li>
+<li><strong>输入驱动，不打扰</strong>：载入/打开会话期间列表静默不动（保证能稳定选定会话）；用户开始输入或会话有新活动时才解锁上升，30 秒无输入重新锁定</li>
+<li>组内会话排序与工作区树形层级使用 DSH 0.3.0-rc.2 原生能力（视图选项：分组=工作区树、排序=按更新时间）</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">归档会话管理（移植自 archive-manager）</h3><a id="user-content-归档会话管理移植自-archive-manager" class="anchor" aria-label="Permalink: 归档会话管理（移植自 archive-manager）" href="#归档会话管理移植自-archive-manager"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>设置 → 归档会话</strong>：双页签管理已归档/未归档会话——搜索（标题）、只看收藏、点击星标收藏/取消、恢复、归档、永久删除（二次确认）</li>
+<li><strong>闲置整理</strong>：设定闲置天数 → 预览候选 → 批量归档（自动保护收藏/当前/打开中/运行中/等待交互的会话）</li>
+<li><strong>孤儿子代理清理</strong>：检测母会话已删除的残留子代理，一键清理</li>
+<li><strong>重建列表缓存</strong>：会话标题等列表信息缺失时按需重建</li>
+<li><strong>侧栏快捷操作</strong>：会话行右键 → 收藏 / 归档会话 / 复制会话 ID / 删除；工作区行右键 → 归档工作区（隐藏）/ 恢复显示 / 复制目录路径</li>
+<li><strong>收藏星标</strong>：侧栏会话行尾常驻 ☆/★ 星标，点击即收藏/取消</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">每工作区会话默认设置</h3><a id="user-content-每工作区会话默认设置" class="anchor" aria-label="Permalink: 每工作区会话默认设置" href="#每工作区会话默认设置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>模式（agent preset）</strong> / <strong>权限预设</strong> / <strong>模型 + 推理力度</strong>，按工作区保存（canonical path 键控，重命名工作区不丢设置）</li>
+<li>该工作区新建的空白会话自动继承全部默认值；会话内显式选择永远优先</li>
+<li><strong>模型载入按钮</strong>：模型选择器选 provider 后点"载入"，实时拉取该 provider 当前可用模型（绕过宿主目录的惰性载入）</li>
+<li><strong>保存即生效</strong>：保存工作区模型后，该工作区下所有已打开会话立即切换到新模型</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">设置入口</h3><a id="user-content-设置入口" class="anchor" aria-label="Permalink: 设置入口" href="#设置入口"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>设置 → <strong>工作区设置</strong> 页：工作区列表 + 设置摘要 + 编辑表单（改动即保存）</li>
+<li><strong>右键工作区行 → "工作区设置"</strong>：直入该工作区设置对话框（带图标，与原生菜单项同规格）</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">最近对话</h3><a id="user-content-最近对话" class="anchor" aria-label="Permalink: 最近对话" href="#最近对话"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>工作区区块最上面内嵌"<strong>最近对话</strong>"模块：全局视角列出最新五次对话（跨工作区、按最后活动时间），每行只显标题前 10 字，点击直接打开对应会话；标题行右侧"收起"按钮可折叠列表；随侧栏滚动自然跟随</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">移动会话到工作区</h3><a id="user-content-移动会话到工作区" class="anchor" aria-label="Permalink: 移动会话到工作区" href="#移动会话到工作区"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>工作区里<strong>右键会话行</strong> → "<strong>移动到工作区…</strong>"：打开工作区目录列表，<strong>会话当前所在工作区加黑加粗边框并带 √ 标志</strong>，点击其它工作区即移动</li>
+<li>移动 = <strong>完整历史迁移</strong>：DSH 会话的目录在创建时固定，插件把整段对话复制到目标工作区的新会话（新会话 id，历史与标题完整保留），原会话归档；目标目录与会话起始目录相同时直接挂载不复制</li>
+<li>运行中会话、子代理会话、空白会话、归档会话不可移动；移动后侧栏立即出现新会话（无需刷新）</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">工作区目录徽章</h3><a id="user-content-工作区目录徽章" class="anchor" aria-label="Permalink: 工作区目录徽章" href="#工作区目录徽章"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>输入框顶部</strong>：显示当前会话所属工作区目录（<code>📄 路径</code>，超宽省略，悬停看全路径，点击用系统文件管理器打开该目录）；切换会话实时更新</li>
+<li><strong>每轮回复图标行</strong>：附带当前会话工作区目录徽章（超宽省略）</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">安装</h2><a id="user-content-安装" class="anchor" aria-label="Permalink: 安装" href="#安装"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">需要 DSH <code>&gt;=0.2.2-rc.5 &lt;0.4.0-0</code>（Web UI + 插件支持）。</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="dsh plugin --profile web add dsh-workspace-change"><pre>dsh plugin --profile web add dsh-workspace-change</pre></div>
+<p dir="auto">从 GitHub 源码安装（可选，无需 npm 包）：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="dsh plugin --profile web add github:CuillaUI/dsh-workspace-change"><pre>dsh plugin --profile web add github:CuillaUI/dsh-workspace-change</pre></div>
+<p dir="auto">安装后重启 DSH（Desktop 应用完全退出再打开），浏览器硬刷新一次。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">使用</h2><a id="user-content-使用" class="anchor" aria-label="Permalink: 使用" href="#使用"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li><strong>排序</strong>：无需操作——新建工作区/会话活动后自动排列（打字后生效）</li>
+<li><strong>配置工作区</strong>：右键工作区行 → 工作区设置 → 选模式/权限/模型 → 保存</li>
+<li><strong>验证继承</strong>：在该工作区新建会话，composer 应自动显示该工作区所选模型</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">配置</h2><a id="user-content-配置" class="anchor" aria-label="Permalink: 配置" href="#配置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">插件设置存储于 localStorage 键 <code>dsh-workspace-change:config:v1</code>：</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="{ &quot;sortWorkspaces&quot;: true }"><pre>{ <span class="pl-ent">"sortWorkspaces"</span>: <span class="pl-c1">true</span> }</pre></div>
+<p dir="auto">关闭 <code>sortWorkspaces</code> 即恢复工作区原生手动排序。每工作区会话设置存储于 <code>$DSH_HOME/storages/workspace-change/settings.json</code>。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">架构</h2><a id="user-content-架构" class="anchor" aria-label="Permalink: 架构" href="#架构"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.js</code></td>
+<td>宿主半：JSON 存储（内存缓存 + 串行原子落盘）、<code>/api/workspace-change/*</code> 路由（catalog/save/load-models/move-session/organize/favorites/hidden-workspaces/orphans/cache-rebuild/open-path）、<code>agent/created</code> 继承（preset/权限经公共 setter，模型经 Agent 级请求覆盖 + <code>model/selection</code> 事件）、保存后已开会话切模型、归档批次/孤儿检测/缓存重建</td>
+</tr>
+<tr>
+<td><code>client.js</code></td>
+<td>客户端半：工作区活跃度排序（含磁盘路径活跃度上卷，输入驱动）、最近对话模块、settings.section 设置页（工作区设置 / 归档会话）、contextMenus 菜单贡献 + contextMenu.icon 图标、shell.overlay 自绘对话框、收藏星标、工作区路径徽章</td>
+</tr>
+<tr>
+<td><code>cordis.patch.yml</code></td>
+<td>bundle patch（profile 插件树插入）</td>
+</tr>
+<tr>
+<td><code>test/</code></td>
+<td>离线检查（工作区排序、宿主半、包元数据）</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">设计原则：只走公开 service 命令与 slot 契约（<code>ctx.workspaces</code>、<code>ctx.sessions</code>、<code>ctx.slots</code>、<code>ctx.contextMenus</code>、<code>ctx.llm.listModels</code>、<code>agentPresets</code>、<code>permissionPresets</code>），全部服务防御式取用；会话日志保持权威，插件只写标准事件。</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">离线检查</h2><a id="user-content-离线检查" class="anchor" aria-label="Permalink: 离线检查" href="#离线检查"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="node --check client.js &amp;&amp; node --check index.js
+node test/package.check.mjs     # 包元数据：无 BOM / JSON 可解析 / 版本一致 / files 齐全（无依赖）
+node test/sort.check.mjs        # 排序算法（无依赖）
+node test/host.check.mjs        # 宿主半纯函数（无依赖）"><pre>node --check client.js <span class="pl-k">&amp;&amp;</span> node --check index.js
+node test/package.check.mjs     <span class="pl-c"><span class="pl-c">#</span> 包元数据：无 BOM / JSON 可解析 / 版本一致 / files 齐全（无依赖）</span>
+node test/sort.check.mjs        <span class="pl-c"><span class="pl-c">#</span> 排序算法（无依赖）</span>
+node test/host.check.mjs        <span class="pl-c"><span class="pl-c">#</span> 宿主半纯函数（无依赖）</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">许可证</h2><a id="user-content-许可证" class="anchor" aria-label="Permalink: 许可证" href="#许可证"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://github.com/CuillaUI/dsh-workspace-change/blob/main/LICENSE">MIT</a> © CuillaUI</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">插件市场收录声明</h2><a id="user-content-插件市场收录声明" class="anchor" aria-label="Permalink: 插件市场收录声明" href="#插件市场收录声明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">This project authorizes <a href="https://dsh-plugin.org/" rel="nofollow">DSH Plugin</a> to list this repository and display its plugin information.</p>
+</article></div></div>
+        </div>
+      </div>
+      <footer class="site-foot">
+        <label class="theme-select">
+          <select id="theme-select" aria-label="外观主题">
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+            <option value="system">自动</option>
+          </select>
+        </label><span>CuillaUI · v1.27.19</span>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
