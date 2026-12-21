@@ -108,10 +108,12 @@ a { color: inherit; }
 /* 内容区：侧栏已移除，全宽居中 */
 .main { position: relative; z-index: 1; min-height: 100dvh; padding: 0 clamp(24px, 5vw, 72px); }
 .page { max-width: 1040px; margin: 0 auto; padding: 64px 0 80px; animation: page-in 0.65s var(--ease-spring) both; }
-/* 底部页脚：侧栏删除后版本号改由这里承载，满足「底部正中显示版本号」 */
-.site-foot { max-width: 1040px; margin: 0 auto; padding: 0 0 32px; text-align: center;
-  font-family: var(--font-mono); font-size: 11px; color: var(--ink-4); }
-.site-foot .theme-select { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 8px;
+/* 底部页脚：侧栏删除后版本号改由这里承载，满足「底部正中显示版本号」。
+   用 flex 纵向居中，避免 inline-flex + auto margin 在 Edge/Chrome 间居中行为不一致。 */
+.site-foot { max-width: 1040px; margin: 0 auto; padding: 0 0 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px; color: var(--ink-4); text-align: center; }
+.site-foot .theme-select { display: flex; align-items: center; gap: 8px; margin: 0;
   font-size: 11px; color: var(--ink-3); }
 .site-foot .theme-select select { height: 32px; padding: 0 10px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--card); color: var(--ink);
