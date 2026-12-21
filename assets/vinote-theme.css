@@ -1,0 +1,263 @@
+/* CuillaUI 站点主题 · 移植自 ViNote 的 "Porcelain & Prism" 设计语言
+   瓷白底色 + 石墨墨色 + 钴蓝焦点色，每个板块各占棱镜中一种柔和色相。
+   纯 CSS 实现：明暗双主题、玻璃态侧栏、彩色图标砖、环境光斑、页面淡入与悬浮微动。 */
+
+/* ============ 设计令牌 ============ */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --paper: #f4f5f7;        /* 画布：冷瓷白 */
+  --paper-2: #eceef1;
+  --paper-3: #e1e4e9;
+  --card: #ffffff;         /* 卡片 surface */
+  --ink: #171a21;          /* 主墨色 */
+  --ink-2: #4a5061;
+  --ink-3: #858b99;
+  --ink-4: #b7bcc6;
+  --line: #e2e5ea;
+  --line-2: #eceef2;
+
+  --brand: #2f5fe3;        /* 钴蓝：聚焦与选中 */
+  --brand-deep: #2449b5;
+  --brand-sky: #4f86f7;
+  --brand-soft: #edf1fd;
+
+  --hue-home: #2f5fe3;     /* 首页：蓝 */
+  --hue-project: #7467e6;  /* 项目：紫 */
+  --hue-about: #1f9e8a;    /* 关于：青绿 */
+  --hue-pages: #858b99;    /* Pages：灰 */
+
+  --success: #1f9a57;      /* 状态：在线 */
+  --danger: #dc4b4b;
+  --warning: #cc8a12;
+
+  --shadow-card: 0 1px 2px rgb(23 26 33 / 0.04), 0 8px 24px -16px rgb(23 26 33 / 0.2);
+  --shadow-lift: 0 2px 4px rgb(23 26 33 / 0.04), 0 22px 44px -24px rgb(23 26 33 / 0.3);
+  --shadow-float: 0 18px 48px -18px rgb(23 26 33 / 0.3), 0 2px 8px rgb(23 26 33 / 0.06);
+  --shadow-brand: 0 1px 2px rgb(23 26 33 / 0.18), 0 8px 18px -10px rgb(23 26 33 / 0.45);
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: 22px;
+  --sidebar-w: 272px;
+}
+
+/* 深色主题：data-theme 由 site.js 写入根节点，与 ViNote 同一套开关机制 */
+:root[data-theme="dark"] {
+  --paper: #0e1014;
+  --paper-2: #14171d;
+  --paper-3: #1b1f27;
+  --card: #171a21;
+  --ink: #eef0f4;
+  --ink-2: #b8bcc7;
+  --ink-3: #8b909d;
+  --ink-4: #666c79;
+  --line: #262b35;
+  --line-2: #1f242d;
+  --brand-soft: #1b2547;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -16px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 22px 44px -24px rgb(0 0 0 / 0.7);
+  --shadow-float: 0 18px 48px -18px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.4);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+::selection { background: color-mix(in oklab, var(--brand) 22%, transparent); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
+a { color: inherit; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(120 128 150 / 0.28); border: 3px solid transparent; background-clip: content-box; border-radius: 99px; }
+
+/* ============ 环境光斑：页面背景的柔和棱镜氛围 ============ */
+.ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.ambient-blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; animation: float 9s ease-in-out infinite; }
+.ambient-a { width: 420px; height: 420px; top: -120px; left: -80px; background: color-mix(in oklab, var(--brand) 22%, transparent); }
+.ambient-b { width: 360px; height: 360px; bottom: -100px; right: -60px; background: color-mix(in oklab, #7467e6 20%, transparent); animation-delay: -3s; }
+.ambient-c { width: 300px; height: 300px; top: 40%; left: 55%; background: color-mix(in oklab, #1f9e8a 16%, transparent); animation-delay: -6s; }
+@keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(24px,-28px); } }
+
+/* ============ 布局：桌面左侧栏 + 内容区 ============ */
+.app-shell { position: relative; z-index: 1; min-height: 100dvh; }
+.sidebar {
+  position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100dvh;
+  display: flex; flex-direction: column; overflow-y: auto;
+  padding: 30px 16px 20px;
+  background: color-mix(in oklab, var(--card) 62%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+  border-right: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+  z-index: 30;
+}
+.spectrum-bar { position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: linear-gradient(90deg, #3c8dd8 0%, #4a6cf0 22%, #7467e6 44%, #d4608c 64%, #d8932a 82%, #1f9e8a 100%); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 0 8px 0; margin-bottom: 26px; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: #fff;
+  background: linear-gradient(150deg, var(--brand-sky), var(--brand-deep)); box-shadow: var(--shadow-brand); }
+.brand-name { font-family: var(--font-display); font-weight: 680; font-size: 18px; letter-spacing: -0.02em; }
+.brand-tag { display: block; font-size: 10px; color: var(--ink-3); font-weight: 500; letter-spacing: 0.04em; }
+
+/* 侧栏主导航：hue 变量驱动图标砖的配色 */
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-item { position: relative; display: flex; align-items: center; gap: 12px; height: 44px;
+  padding: 0 10px; border-radius: 14px; text-decoration: none;
+  font-size: 13.5px; font-weight: 600; color: var(--ink-2); transition: color 0.2s; }
+.nav-item:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.nav-item.active { color: var(--ink); background: var(--card);
+  box-shadow: 0 1px 2px rgb(18 23 38 / 0.06), 0 12px 26px -16px rgb(18 23 38 / 0.4); }
+.nav-item.active::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--hue); }
+.nav-tile { flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px;
+  color: var(--hue); background: linear-gradient(160deg, color-mix(in oklab, var(--hue) 13%, white), color-mix(in oklab, var(--hue) 6%, var(--card)));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hue) 18%, transparent);
+  transition: transform 0.5s var(--ease-spring); }
+.nav-item:hover .nav-tile { transform: rotate(-6deg) scale(1.1); }
+.hue-home { --hue: var(--hue-home); } .hue-project { --hue: var(--hue-project); }
+.hue-about { --hue: var(--hue-about); } .hue-pages { --hue: var(--hue-pages); }
+
+/* 状态胶囊：模拟 ViNote 的 ModelStatus 点状状态 */
+.status {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
+  text-decoration: none; color: var(--hue, var(--success)); transition: background 0.2s;
+}
+.status:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.status-dot { position: relative; width: 9px; height: 9px; flex: 0 0 auto; }
+.status-dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--hue, var(--success)); animation: ping 2.2s ease-out infinite; }
+.status-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--hue, var(--success)); }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.6; } 80%,100% { transform: scale(2.2); opacity: 0; } }
+.status-text b { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--ink); font-weight: 600; }
+.status-text span { display: block; font-size: 11px; color: var(--ink-3); }
+
+/* 主题三态切换 */
+.theme-switch { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: color-mix(in oklab, var(--ink) 4%, transparent); margin-top: 10px; }
+.theme-btn { flex: 1; height: 30px; display: grid; place-items: center; border: 0; background: transparent; border-radius: 10px;
+  color: var(--ink-3); cursor: pointer; transition: color 0.2s, background 0.2s; }
+.theme-btn:hover { color: var(--ink); }
+.theme-btn.active { color: var(--ink); background: var(--card); box-shadow: 0 1px 2px rgb(18 23 38 / 0.12); }
+.sidebar-foot { margin-top: auto; padding-top: 24px; }
+.divider { height: 1px; background: var(--line); margin-bottom: 12px; }
+.version { display: block; padding: 8px 10px 0; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-4); }
+
+/* 内容区 */
+.main { margin-left: var(--sidebar-w); position: relative; z-index: 1; min-height: 100dvh; padding: 0 clamp(24px, 5vw, 72px); }
+.page { max-width: 1040px; margin: 0 auto; padding: 64px 0 80px; animation: page-in 0.65s var(--ease-spring) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* 通用标题排版 */
+.eyebrow { font-size: 11px; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hue, var(--brand)); margin-bottom: 10px; }
+.display { font-family: var(--font-display); font-weight: 680; letter-spacing: -0.035em; line-height: 1.02; }
+.page-title { font-size: clamp(34px, 5vw, 52px); margin: 0 0 14px; }
+.lead { font-size: 16px; color: var(--ink-2); max-width: 620px; }
+.section-label { font-size: 12px; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 44px 0 16px; }
+
+/* 卡片与玻璃 surface */
+.surface { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.card-pad { padding: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.lift { transition: transform 0.5s var(--ease-spring), box-shadow 0.35s ease, border-color 0.25s ease; }
+.lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: color-mix(in oklab, var(--hue, var(--brand)) 32%, var(--line)); }
+
+/* 按钮 */
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: 13px;
+  text-decoration: none; font-size: 13.5px; font-weight: 650; cursor: pointer; border: 0; transition: transform 0.25s var(--ease-spring), box-shadow 0.25s, background 0.2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { color: #fff; background: linear-gradient(150deg, var(--brand-sky), var(--brand-deep)); box-shadow: var(--shadow-brand); }
+.btn-primary:hover { box-shadow: 0 2px 4px rgb(23 26 33 / 0.18), 0 14px 26px -12px rgb(36 73 181 / 0.6); }
+.btn-ink { color: var(--card); background: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* 彩色 chip */
+.chip { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 600;
+  color: color-mix(in oklab, var(--hue, var(--brand)) 82%, var(--ink)); background: color-mix(in oklab, var(--hue, var(--brand)) 11%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hue, var(--brand)) 18%, transparent); }
+
+/* 卡片内的图标砖 */
+.feature-tile { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; color: var(--hue, var(--brand));
+  background: linear-gradient(160deg, color-mix(in oklab, var(--hue, var(--brand)) 13%, white), color-mix(in oklab, var(--hue, var(--brand)) 6%, var(--card)));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hue, var(--brand)) 18%, transparent); margin-bottom: 18px; }
+.card h3 { font-size: 18px; margin: 0 0 8px; letter-spacing: -0.01em; }
+.card p { color: var(--ink-2); font-size: 14px; margin: 0 0 16px; }
+.card .btn { height: 38px; font-size: 12.5px; }
+
+/* 首页 hero 的蒲公英头像：漂浮在棱镜光环中 */
+.hero-avatar { position: relative; width: 176px; height: 176px; margin: 0 auto 30px; display: grid; place-items: center; }
+.hero-avatar::before { content: ""; position: absolute; inset: -14px; border-radius: 50%;
+  background: conic-gradient(from 0deg, #3c8dd8, #7467e6, #d4608c, #d8932a, #1f9e8a, #3c8dd8);
+  filter: blur(1px); opacity: 0.55; animation: spin 14s linear infinite; }
+.hero-avatar img { position: relative; width: 152px; height: 152px; object-fit: cover; border-radius: 50%; background: var(--card); box-shadow: var(--shadow-float); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-center { text-align: center; padding-top: 24px; }
+.hero-center .lead { margin: 0 auto; }
+
+/* GitHub 搜索框 */
+.search { margin: 34px auto 0; max-width: 560px; }
+.search form { display: flex; gap: 8px; padding: 7px; border-radius: 15px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+.search input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 14px; outline: none; }
+.search input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 16%, transparent); }
+.search button { padding: 0 20px; border: 0; border-radius: 10px; color: #fff; background: var(--brand); font-weight: 600; cursor: pointer; }
+.hint { display: block; margin-top: 10px; font-size: 12px; color: var(--ink-3); }
+.kbd { font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 6px; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink-3); }
+
+/* 关于页正文 */
+.prose h2 { font-size: 22px; margin: 30px 0 12px; letter-spacing: -0.02em; }
+.prose p, .prose li { color: var(--ink-2); font-size: 15px; }
+.prose ul { padding-left: 20px; margin: 10px 0; }
+.prose li { margin-bottom: 8px; }
+
+/* 项目页：仓库卡片（复用玻璃 surface 与 hue 色彩令牌，仅补布局微调） */
+.repo-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.repo-card { display: flex; flex-direction: column; height: 100%; }
+.repo-card h3 { display: flex; align-items: center; gap: 8px; }
+.repo-desc { flex: 1; min-height: 62px; }
+/* 卡片底部元信息行：语言圆点 + 话题 chip 单行截断，避免长话题撑破卡片 */
+.repo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 18px; font-size: 11.5px; color: var(--ink-3); }
+.repo-lang { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); }
+.repo-lang::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hue, var(--brand)); }
+.repo-topics { display: flex; flex-wrap: nowrap; overflow: hidden; gap: 6px; }
+.repo-topics .chip { flex: 0 0 auto; }
+.repo-card .btn { align-self: flex-start; }
+
+/* 命令面板（⌘K） */
+.cmd-backdrop { position: fixed; inset: 0; z-index: 200; background: rgb(18 23 38 / 0.34); backdrop-filter: blur(4px);
+  display: none; align-items: flex-start; justify-content: center; padding-top: 16vh; }
+.cmd-backdrop.open { display: flex; animation: fade 0.18s ease; }
+.cmd { width: min(560px, 92vw); background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-float); overflow: hidden; }
+.cmd input { width: 100%; height: 56px; padding: 0 18px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 15px; outline: none; }
+.cmd-list { padding: 8px; max-height: 320px; overflow-y: auto; }
+.cmd-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: var(--ink-2); font-size: 14px; }
+.cmd-item:hover, .cmd-item.focus { background: var(--paper-2); color: var(--ink); }
+.cmd-item .ico { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: var(--hue, var(--brand)); background: color-mix(in oklab, var(--hue, var(--brand)) 11%, var(--card)); }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 移动端：顶栏 + 底部玻璃导航，复刻 ViNote 的移动布局 */
+.mobile-top { display: none; }
+.mobile-nav { display: none; }
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 0 18px; }
+  .page { padding: 92px 0 110px; }
+  .mobile-top { display: flex; position: sticky; top: 0; z-index: 40; align-items: center; justify-content: space-between;
+    height: 60px; margin: 0 -18px; padding: 0 18px; background: color-mix(in oklab, var(--paper) 82%, transparent);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+  .mobile-nav { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; height: 62px;
+    align-items: center; justify-content: space-around; padding: 0 6px; border-radius: 20px;
+    background: color-mix(in oklab, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in oklab, var(--line) 60%, transparent); box-shadow: var(--shadow-float); }
+  .m-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 48px;
+    border-radius: 14px; text-decoration: none; color: var(--ink-3); font-size: 10px; font-weight: 600; }
+  .m-nav-item.active { color: var(--hue); background: color-mix(in oklab, var(--hue) 10%, var(--card)); }
+  .theme-btn { width: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

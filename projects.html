@@ -1,171 +1,180 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>项目列表 | CuillaUI</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+<!DOCTYPE html> <!-- 声明 HTML5 文档类型，保证浏览器按标准模式渲染 -->
+<html lang="zh-CN"> <!-- 页面语言设为中文，便于读屏器与搜索索引识别 -->
+<head> <!-- 头部放元数据与样式引用，不产生可见内容 -->
+  <meta charset="UTF-8" /> <!-- 显式声明 UTF-8，避免中文说明出现乱码 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- 移动端按设备宽度渲染，保证卡片自适应 -->
+  <meta name="theme-color" content="#f4f5f7" /> <!-- 浏览器地址栏主题色，与站点浅色主题一致 -->
+  <title>项目列表 · CuillaUI</title> <!-- 标题沿用站点命名习惯，保持三个页面一致 -->
+  <link rel="stylesheet" href="assets/vinote-theme.css" /> <!-- 复用全站 ViNote 主题令牌，避免重复造样式 -->
+</head> <!-- 头部结束 -->
+<body data-page="projects"> <!-- 用 data-page 驱动 site.js 的导航高亮 -->
+  <div class="ambient" aria-hidden="true"><div class="ambient-blob ambient-a"></div><div class="ambient-blob ambient-b"></div><div class="ambient-blob ambient-c"></div></div> <!-- 环境光斑纯装饰，对辅助技术隐藏 -->
+
+  <div class="app-shell"> <!-- 应用外壳：左侧导航 + 右侧内容的两栏骨架 -->
+    <aside class="sidebar"> <!-- 桌面端侧边栏，链接到站内其余页面与 GitHub 后台 -->
+      <div class="spectrum-bar"></div> <!-- 侧栏顶部棱镜色条，ViNote 风格的视觉锚点 -->
+      <a href="index.html" class="brand"> <!-- 品牌区点击回工作台 -->
+        <span class="brand-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span> <!-- 房子图标作为站点标记 -->
+        <span><span class="brand-name">CuillaUI</span><span class="brand-tag">个人工作台</span></span> <!-- 品牌名与副标题 -->
+      </a> <!-- 品牌区结束 -->
+      <button class="btn btn-primary" data-palette-open type="button" style="width:100%;margin-bottom:10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>快速跳转 <span class="kbd" style="margin-left:auto;background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)">⌘K</span></button> <!-- 主按钮打开全站命令面板 -->
+      <button class="search-open" data-palette-open type="button" style="width:100%;height:40px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink-3);font-size:13px;cursor:pointer;box-shadow:var(--shadow-card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索或跳转…<span class="kbd" style="margin-left:auto">⌘K</span></button> <!-- 次级搜索入口复用同一面板 -->
+      <nav class="nav" style="margin-top:24px" aria-label="主导航"> <!-- 主导航容器 -->
+        <a href="index.html" class="nav-item hue-home" data-nav="home"><span class="nav-tile"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>工作台</a> <!-- 返回首页 -->
+        <a href="projects.html" class="nav-item hue-project active" data-nav="projects"><span class="nav-tile"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>项目列表</a> <!-- 当前页，手工加 active 与脚本高亮双保险 -->
+        <a href="about.html" class="nav-item hue-about" data-nav="about"><span class="nav-tile"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>关于我</a> <!-- 跳到个人介绍页 -->
+        <a href="https://github.com/CuillaUI/CuillaUI.github.io/settings/pages" target="_blank" class="nav-item hue-pages" data-nav="pages"><span class="nav-tile"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span>Pages 后台</a> <!-- 外链到站点托管设置 -->
+      </nav> <!-- 主导航结束 -->
+      <div class="sidebar-foot"> <!-- 侧栏底部状态与主题区 -->
+        <div class="divider"></div> <!-- 分隔线与主体内容断开视觉关联 -->
+        <a class="status hue-project" href="https://github.com/CuillaUI?tab=repositories" target="_blank"><span class="status-dot"></span><span class="status-text"><b>仓库已同步</b><span>持续维护中</span></span></a> <!-- 状态胶囊指向 GitHub 仓库列表 -->
+        <div class="theme-switch" role="radiogroup" aria-label="外观"> <!-- 三态主题切换 -->
+          <button class="theme-btn" data-theme-choice="light" type="button" title="浅色" aria-label="浅色"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></button> <!-- 强制浅色 -->
+          <button class="theme-btn" data-theme-choice="dark" type="button" title="深色" aria-label="深色"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button> <!-- 强制深色 -->
+          <button class="theme-btn" data-theme-choice="system" type="button" title="跟随系统" aria-label="跟随系统"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button> <!-- 跟随系统偏好 -->
+        </div> <!-- 主题切换结束 -->
+        <span class="version">CuillaUI · v1.27.14</span> <!-- 版本号与 VERSION 文件单一来源保持一致 -->
+      </div> <!-- 侧栏底部结束 -->
+    </aside> <!-- 桌面侧栏结束 -->
+
+    <header class="mobile-top"> <!-- 移动端顶栏，仅显示品牌与快捷操作 -->
+      <a href="index.html" class="brand" style="margin:0"><span class="brand-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="brand-name">CuillaUI</span></a> <!-- 移动端回首页入口 -->
+      <div style="display:flex;gap:8px"><button class="theme-btn" data-theme-cycle type="button" title="切换外观" style="width:34px;height:34px;border:1px solid var(--line)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></button><button class="theme-btn" data-palette-open type="button" title="搜索" style="width:34px;height:34px;border:1px solid var(--line)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div> <!-- 窄屏把主题与搜索压缩成圆形按钮 -->
+    </header> <!-- 移动顶栏结束 -->
+
+    <main class="main"> <!-- 主内容区，避开固定侧栏宽度 -->
+      <div class="page"> <!-- 内容最大宽度容器 -->
+        <div class="eyebrow hue-project">Portfolio · GitHub 公开仓库</div> <!-- 眉题说明数据源是 GitHub 公开仓库 -->
+        <h1 class="display page-title text-spectrum" style="background:linear-gradient(100deg,var(--hue-project),#b8669a,var(--hue-project));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">我的项目</h1> <!-- 标题沿用项目页渐变风格 -->
+        <p class="lead">以下是我在 GitHub 上公开的仓库：原创项目与参与维护的 Fork 分开列出，每张卡片都带仓库链接、说明与语言标签。数据来自 GitHub 公开 API 实时拉取。</p> <!-- 交代清单来源与分组规则，避免读者误解 Fork 归属 -->
+
+        <div class="search" style="max-width:420px;margin:26px 0 0"> <!-- 本地筛选框，12 个仓库靠它快速定位 -->
+          <form onsubmit="return filterRepos(event)"> <!-- 回车不刷新页面，交给本地过滤函数 -->
+            <input type="text" id="repo-filter" placeholder="筛选仓库名、语言或说明…" autocomplete="off" aria-label="筛选仓库" /> <!-- 输入即过滤，匹配名称/语言/描述 -->
+            <button type="submit">筛选</button> <!-- 表单提交按钮，行为与输入一致 -->
+          </form> <!-- 表单结束 -->
+          <span class="hint" id="repo-count">共 12 个公开仓库</span> <!-- 动态回显当前可见数量 -->
+        </div> <!-- 筛选区结束 -->
+
+        <div class="section-label">原创项目 · 5</div> <!-- 分组标题，数字与下方卡片数一致 -->
+        <section class="grid repo-grid" data-repo-grid> <!-- 原创项目卡片网格 -->
+          <div class="surface card card-pad lift repo-card hue-home" data-repo="dsh-model-master JavaScript ViNote DeepSeek Harness 模型管理"> <!-- 卡片整体带筛选关键词属性 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div> <!-- 模型管理图标 -->
+            <h3>dsh-model-master</h3> <!-- 仓库名与 GitHub 一致 -->
+            <p class="repo-desc">DeepSeek Harness 的模型管理插件，做了 ViNote 风格界面重做与交互优化。开源描述沿用上游说明，仓库由我独立维护。</p> <!-- 中文说明补充 GitHub 原始英文描述的语义 -->
+            <div class="repo-meta"><span class="repo-lang">JavaScript</span><span class="chip">★ 1</span><span class="repo-topics"><span class="chip">dsh-plugin</span></span></div> <!-- 语言、星数与话题元信息 -->
+            <a href="https://github.com/CuillaUI/dsh-model-master" class="btn btn-primary" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 直达 GitHub 仓库 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-project" data-repo="dsh-workspace-change JavaScript DSH 工作区 插件"> <!-- 第二张原创卡片 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div> <!-- 工作区网格图标 -->
+            <h3>dsh-workspace-change</h3> <!-- 仓库名 -->
+            <p class="repo-desc">DSH 工作区插件：按活动自动排序、为每个工作区保存会话默认值，并加上右键菜单快捷操作。原本解决的是多工作区来回切换的摩擦。</p> <!-- 把英文描述翻成更直白的中文用途说明 -->
+            <div class="repo-meta"><span class="repo-lang">JavaScript</span><span class="chip">★ 0</span><span class="repo-topics"><span class="chip">dsh-plugin</span></span></div> <!-- 元信息行 -->
+            <a href="https://github.com/CuillaUI/dsh-workspace-change" class="btn btn-primary" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-about" data-repo="CuillaUI.github.io HTML 个人工作台 静态网站 GitHub Pages"> <!-- 第三张原创卡片 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div> <!-- 站点地球图标 -->
+            <h3>CuillaUI.github.io</h3> <!-- 仓库名 -->
+            <p class="repo-desc">就是这个站点本身：GitHub Pages 托管的纯静态个人工作台，收录项目清单、关于我与快捷跳转，跟随 ViNote 风格的深浅主题。</p> <!-- 说明站点技术栈与内容，仓库描述为空故补齐 -->
+            <div class="repo-meta"><span class="repo-lang">HTML</span><span class="chip">★ 0</span><span class="repo-topics"><span class="chip">github-pages</span></span></div> <!-- 元信息行，标签按站点性质归类 -->
+            <a href="https://github.com/CuillaUI/CuillaUI.github.io" class="btn btn-primary" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-pages" data-repo="AIReverseProxy Go Rust axum CDP OpenAI 兼容 本地网关"> <!-- 第四张原创卡片 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg></div> <!-- 网络网关图标 -->
+            <h3>AIReverseProxy</h3> <!-- 仓库名 -->
+            <p class="repo-desc">把网页版大模型与本机/第三方模型网关统一包装成 OpenAI 兼容 API 的本地网关：CDP 复用登录态、真流式输出、故障转移、限流鉴权，默认监听 127.0.0.1:6788。</p> <!-- 保留 GitHub 原描述的关键技术点，压缩成一句中文 -->
+            <div class="repo-meta"><span class="repo-lang">Go / Rust</span><span class="chip">★ 0</span><span class="repo-topics"><span class="chip">api-gateway</span><span class="chip">openai-compatible</span><span class="chip">cdp</span></span></div> <!-- 多话题截断显示，完整列表在 GitHub -->
+            <a href="https://github.com/CuillaUI/AIReverseProxy" class="btn btn-primary" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-home" data-repo="SnapMD JavaScript Windows Markdown 笔记本 OCR 截图 录屏 翻译"> <!-- 第五张原创卡片 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div> <!-- 笔记文档图标 -->
+            <h3>SnapMD</h3> <!-- 仓库名 -->
+            <p class="repo-desc">Windows 桌面 Markdown 笔记本：全局快捷键截图/区域录屏/网页剪藏直接落盘，图片与视频画面离线 OCR 取字，选中文字中英互译，最小化后有贴边悬浮操作条。</p> <!-- 中文原描述已足够清晰，按卡片长度略作压缩 -->
+            <div class="repo-meta"><span class="repo-lang">JavaScript</span><span class="chip">★ 0</span><span class="repo-topics"><span class="chip">desktop</span><span class="chip">markdown</span></span></div> <!-- 元信息行，话题按项目性质补全 -->
+            <a href="https://github.com/CuillaUI/SnapMD" class="btn btn-primary" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 正确的 SnapMD 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+        </section> <!-- 原创项目网格结束 -->
+
+        <div class="section-label">参与维护 / Fork · 7</div> <!-- 第二组标题，数字与卡片数一致 -->
+        <section class="grid repo-grid" data-repo-grid> <!-- Fork 项目卡片网格 -->
+          <div class="surface card card-pad lift repo-card hue-project" data-repo="basalt 本地推理引擎 NVIDIA Blackwell"> <!-- Fork 卡片 1 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div> <!-- 推理芯片图标 -->
+            <h3>basalt</h3> <!-- 仓库名 -->
+            <p class="repo-desc">针对 NVIDIA Blackwell 架构优化的本地大模型推理引擎。我的副本用于本机网关的本地回退与参数调优记录。</p> <!-- 原描述为英文一句，补充我的使用场景 -->
+            <div class="repo-meta"><span class="repo-lang">本地推理</span><span class="chip">Fork</span></div> <!-- Fork 标记代替星数，避免误读为原创 -->
+            <a href="https://github.com/CuillaUI/basalt" class="btn" style="background:var(--hue-project);color:#fff" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-home" data-repo="PrismQuant 量化 研究 执行 OS 本地优先"> <!-- Fork 卡片 2 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 10 12l4 4 6-8"/><path d="M4 4h16v16H4z"/></svg></div> <!-- 量化曲线图标 -->
+            <h3>PrismQuant</h3> <!-- 仓库名 -->
+            <p class="repo-desc">Lumen OS：本地优先的量化研究与执行系统，带证伪台账、PIT 研究纪律、多市场终端与纯数学 CTA 模块。</p> <!-- 从原英文长描述中提炼核心特性 -->
+            <div class="repo-meta"><span class="repo-lang">量化研究</span><span class="chip">Fork</span></div> <!-- 元信息行 -->
+            <a href="https://github.com/CuillaUI/PrismQuant" class="btn" style="background:var(--hue-home);color:#fff" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-about" data-repo="sculta Rust 3D 建模 引擎 AI agent MCP"> <!-- Fork 卡片 3 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div> <!-- 三维立方体图标 -->
+            <h3>sculta</h3> <!-- 仓库名 -->
+            <p class="repo-desc">约 1.2 MB 的纯 Rust 三维建模引擎，面向 AI Agent 的 headless Blender 替代方案，提供 B-rep 建模、CLI 与 MCP 服务。</p> <!-- 把英文技术描述翻成中文并保留关键规格 -->
+            <div class="repo-meta"><span class="repo-lang">Rust</span><span class="chip">Fork</span></div> <!-- 元信息行 -->
+            <a href="https://github.com/CuillaUI/sculta" class="btn" style="background:var(--hue-about);color:#fff" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-pages" data-repo="dsh-purge DeepSeek Harness 社区版 提示词 备份 回滚"> <!-- Fork 卡片 4 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3 4 14l6 6 10-11z"/><path d="m9 9 6 6"/></svg></div> <!-- 清理工具图标 -->
+            <h3>dsh-purge</h3> <!-- 仓库名 -->
+            <p class="repo-desc">DeepSeek Harness 社区维护版：宿主兼容、状态诊断、提示词管理、更新与本机备份回滚，基于小杨 / YuJunZhiXue 的原版。</p> <!-- 中文原描述，保留上游致谢 -->
+            <div class="repo-meta"><span class="repo-lang">插件生态</span><span class="chip">Fork</span></div> <!-- 元信息行 -->
+            <a href="https://github.com/CuillaUI/dsh-purge" class="btn" style="background:var(--hue-pages);color:#fff" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-home" data-repo="DeepSeek-Reasonix 编码 agent 软件工程"> <!-- Fork 卡片 5 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></div> <!-- 代码符号图标 -->
+            <h3>DeepSeek-Reasonix</h3> <!-- 仓库名 -->
+            <p class="repo-desc">面向复杂软件工程任务的可靠编码 Agent，专注长任务的代码生成与工程协作。</p> <!-- 原描述一句，补充中文语境 -->
+            <div class="repo-meta"><span class="repo-lang">编码 Agent</span><span class="chip">Fork</span></div> <!-- 元信息行 -->
+            <a href="https://github.com/CuillaUI/DeepSeek-Reasonix" class="btn" style="background:var(--hue-home);color:#fff" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-project" data-repo="clash-verge-rev Tauri GUI 代理 客户端 Windows macOS Linux"> <!-- Fork 卡片 6 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5"/><circle cx="12" cy="12" r="9"/></svg></div> <!-- 代理路由图标 -->
+            <h3>clash-verge-rev</h3> <!-- 仓库名 -->
+            <p class="repo-desc">基于 Tauri 的现代 GUI 代理客户端，覆盖 Windows、macOS 与 Linux 三大桌面平台。</p> <!-- 原英文描述直译 -->
+            <div class="repo-meta"><span class="repo-lang">Tauri</span><span class="chip">Fork</span></div> <!-- 元信息行 -->
+            <a href="https://github.com/CuillaUI/clash-verge-rev" class="btn" style="background:var(--hue-project);color:#fff" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+          <div class="surface card card-pad lift repo-card hue-about" data-repo="awesome-dsh-plugin JavaScript DeepSeek Harness 插件 精选列表"> <!-- Fork 卡片 7 -->
+            <div class="feature-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"/></svg></div> <!-- 星标列表图标 -->
+            <h3>awesome-dsh-plugin</h3> <!-- 仓库名 -->
+            <p class="repo-desc">DeepSeek Harness 插件精选列表，按用途收录社区插件，是我查插件生态时的索引页。</p> <!-- 中英对照说明用途 -->
+            <div class="repo-meta"><span class="repo-lang">JavaScript</span><span class="chip">Fork</span></div> <!-- 元信息行 -->
+            <a href="https://github.com/CuillaUI/awesome-dsh-plugin" class="btn" style="background:var(--hue-about);color:#fff" target="_blank" rel="noopener noreferrer">查看仓库 →</a> <!-- 仓库链接 -->
+          </div> <!-- 卡片结束 -->
+        </section> <!-- Fork 项目网格结束 -->
+
+        <div class="btn-row"><a href="https://github.com/CuillaUI?tab=repositories" class="btn btn-ink" target="_blank" rel="noopener noreferrer">在 GitHub 查看全部仓库</a></div> <!-- 兜底入口，避免页面清单与 GitHub 状态不同步时无处可去 -->
+      </div> <!-- 内容容器结束 -->
+    </main> <!-- 主内容区结束 -->
+  </div> <!-- 应用外壳结束 -->
+
+  <nav class="mobile-nav" aria-label="主导航（移动端）"> <!-- 移动端底部玻璃导航 -->
+    <a href="index.html" class="m-nav-item hue-home" data-nav="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>工作台</a> <!-- 回首页 -->
+    <a href="projects.html" class="m-nav-item hue-project active" data-nav="projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>项目</a> <!-- 当前页 -->
+    <a href="about.html" class="m-nav-item hue-about" data-nav="about"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>关于</a> <!-- 关于页 -->
+  </nav> <!-- 移动导航结束 -->
+  <script src="assets/site.js"></script> <!-- 全站主题与命令面板脚本 -->
+  <script>
+    // 本地筛选：只对仓库卡片显隐，不改动链接与数据，保证离线静态页可用
+    function filterRepos(event) {
+      event.preventDefault(); // 阻止表单提交导致的页面刷新
+      var q = (document.getElementById('repo-filter').value || '').toLowerCase(); // 读取输入并统一大小写
+      var cards = document.querySelectorAll('[data-repo]'); // 取出全部带筛选属性的卡片
+      var shown = 0; // 计数可见卡片，回写到提示行
+      for (var i = 0; i < cards.length; i++) { // 逐张比对关键词
+        var hit = (cards[i].getAttribute('data-repo') + ' ' + cards[i].textContent).toLowerCase().indexOf(q) >= 0; // 同时匹配元数据与正文
+        cards[i].style.display = hit ? '' : 'none'; // 命中显示，否则隐藏
+        if (hit) shown++; // 累计命中数
       }
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
-        line-height: 1.6;
-        color: #1f2937;
-        background-color: #f9fafb;
-      }
-      nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(10px);
-        z-index: 1000;
-        border-bottom: 1px solid #e5e7eb;
-      }
-      .nav-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 1rem 2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .logo {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #111827;
-        text-decoration: none;
-      }
-      .nav-links {
-        display: flex;
-        gap: 2rem;
-        list-style: none;
-      }
-      .nav-links a {
-        color: #4b5563;
-        text-decoration: none;
-        font-size: 0.95rem;
-        transition: color 0.2s;
-      }
-      .nav-links a:hover {
-        color: #2563eb;
-      }
-      .container {
-        max-width: 1000px;
-        margin: 0 auto;
-        padding: 6rem 1rem 4rem;
-      }
-      .section-title {
-        font-size: 2rem;
-        text-align: center;
-        margin-bottom: 3rem;
-        color: #111827;
-      }
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 1.5rem;
-      }
-      .project-card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 0.75rem;
-        padding: 1.5rem;
-        transition: transform 0.2s, box-shadow 0.2s;
-      }
-      .project-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-      }
-      .project-card h3 {
-        font-size: 1.25rem;
-        margin-bottom: 0.5rem;
-        color: #111827;
-      }
-      .project-card p {
-        color: #6b7280;
-        font-size: 0.95rem;
-        margin-bottom: 1rem;
-      }
-      .project-link {
-        display: inline-block;
-        padding: 0.5rem 1rem;
-        background: #2563eb;
-        color: #ffffff;
-        text-decoration: none;
-        border-radius: 0.375rem;
-        font-size: 0.9rem;
-        font-weight: 600;
-        transition: background 0.2s;
-      }
-      .project-link:hover {
-        background: #1d4ed8;
-      }
-      .github-link {
-        display: inline-block;
-        margin-top: 2rem;
-        padding: 0.875rem 2rem;
-        background: #111827;
-        color: #ffffff;
-        text-decoration: none;
-        border-radius: 0.5rem;
-        font-weight: 600;
-        transition: background 0.2s;
-      }
-      .github-link:hover {
-        background: #000000;
-      }
-      footer {
-        padding: 3rem 1rem;
-        text-align: center;
-        color: #9ca3af;
-        border-top: 1px solid #e5e7eb;
-      }
-      @media (max-width: 768px) {
-        .nav-links {
-          display: none;
-        }
-        .container {
-          padding: 5rem 1rem 3rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <nav>
-      <div class="nav-container">
-        <a href="index.html" class="logo">CuillaUI</a>
-        <ul class="nav-links">
-          <li><a href="index.html">首页</a></li>
-          <li><a href="about.html">关于我</a></li>
-          <li><a href="projects.html" style="color: #2563eb;">项目列表</a></li>
-          <li><a href="https://github.com/CuillaUI/CuillaUI.github.io/settings/pages" target="_blank">Pages 后台</a></li>
-        </ul>
-      </div>
-    </nav>
-    <div class="container">
-      <h1 class="section-title">项目列表</h1>
-      <div class="projects-grid">
-        <div class="project-card">
-          <h3>我的项目库</h3>
-          <p>我创建和维护的全部开源项目，欢迎查看源码和文档。</p>
-          <a href="https://github.com/CuillaUI?tab=repositories" class="project-link" target="_blank" rel="noopener noreferrer">前往项目库</a>
-        </div>
-        <div class="project-card">
-          <h3>我的 Star</h3>
-          <p>我在 GitHub 上收藏感兴趣的项目，持续更新中。</p>
-          <a href="https://github.com/CuillaUI?tab=stars" class="project-link" target="_blank" rel="noopener noreferrer">查看我的 Star</a>
-        </div>
-      </div>
-      <a href="https://github.com/CuillaUI?tab=repositories" class="github-link" target="_blank" rel="noopener noreferrer">查看全部仓库</a>
-    </div>
-    <footer>
-      <p>&copy; 2026 CuillaUI. 保留所有权利。</p>
-    </footer>
-  </body>
-</html>
+      document.getElementById('repo-count').textContent = '显示 ' + shown + ' / ' + cards.length + ' 个公开仓库'; // 实时回显结果
+      return false; // 再次确保不触发提交
+    }
+    document.getElementById('repo-filter').addEventListener('input', function () { filterRepos({ preventDefault: function () {} }); }); // 输入即筛选，无需点按钮
+  </script>
+</body> <!-- 文档结束 -->
+</html> <!-- 根元素结束 -->
