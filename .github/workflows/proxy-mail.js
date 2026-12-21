@@ -24,36 +24,63 @@ function fetchClashYaml() {
         'Accept': 'text/plain,application/yaml,text/yaml,*/*'
       }
     }, (res) => {
+      const statusCode = res.statusCode;
+      if (statusCode !== 200) {
+        res.resume();
+        return reject(new Error(`HTTP ${statusCode}：远程服务器返回非 200 状态`));
+      }
       let data = '';
       res.setEncoding('utf8');
       res.on('data', (chunk) => data += chunk);
       res.on('end', () => resolve(data));
-    }).on('error', (err) => reject(err));
+    }).on('error', (err) => reject(new Error(`网络请求失败：${err.message}`)));
   });
 }
 
 async function main() {
-  if (!process.env.MAIL_USER || !process.env.MAIL_PASS || !process.env.MAIL_TO) {
-    console.error('错误：未配置 MAIL_USER/MAIL_PASS/MAIL_TO 环境变量');
+  // 检查环境变量，分别提示缺失哪个
+  const missing = [];
+  if (!process.env.MAIL_USER) missing.push('MAIL_USER');
+  if (!process.env.MAIL_PASS) missing.push('MAIL_PASS');
+  if (!process.env.MAIL_TO) missing.push('MAIL_TO');
+  if (missing.length > 0) {
+    console.error('错误：缺少以下环境变量（Secrets）：' + missing.join(', ') + '，请在 GitHub 仓库 Settings → Secrets and variables → Actions 中补充');
     process.exit(1);
   }
-  const yamlText = await fetchClashYaml();
+  console.log('环境变量检查通过，开始抓取远程配置...');
+
+  let yamlText;
+  try {
+    yamlText = await fetchClashYaml();
+  } catch (err) {
+    console.error('错误：抓取 clash.yaml 失败 - ' + err.message);
+    process.exit(1);
+  }
+
   if (!yamlText || yamlText.trim().length === 0) {
-    console.error('错误：抓取到的 clash.yaml 内容为空');
+    console.error('错误：抓取到的 clash.yaml 内容为空，可能是远程地址失效或返回了空页面');
     process.exit(1);
   }
+  console.log(`抓取成功，内容长度：${yamlText.length} 字符`);
+
   const now = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
   const text = `Clash 代理配置自动转发\n来源：${REMOTE_URL}\n抓取时间（北京时间）：${now}\n\n---\n${yamlText}`;
-  const info = await mailer.sendMail({
-    from: '"Clash 配置机器人" <' + process.env.MAIL_USER + '>',
-    to: process.env.MAIL_TO,
-    subject: `Clash 代理配置 ${now}`,
-    text: text
-  });
-  console.log(`邮件发送成功，消息 ID：${info.messageId}，配置内容长度：${yamlText.length} 字符`);
+
+  try {
+    const info = await mailer.sendMail({
+      from: '"Clash 配置机器人" <' + process.env.MAIL_USER + '>',
+      to: process.env.MAIL_TO,
+      subject: `Clash 代理配置 ${now}`,
+      text: text
+    });
+    console.log(`邮件发送成功，消息 ID：${info.messageId}`);
+  } catch (err) {
+    console.error('错误：邮件发送失败 - ' + err.message);
+    process.exit(1);
+  }
 }
 
 main().catch((err) => {
-  console.error('执行失败：', err.message);
+  console.error('未捕获异常：' + (err && err.message ? err.message : String(err)));
   process.exit(1);
 });
