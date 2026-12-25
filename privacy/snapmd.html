@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>闪记笔记（SnapMD）隐私政策</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --ink-2: #4b5563;
+      --ink-3: #6b7280;
+      --line: #e5e7eb;
+      --brand: #3563e9;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0e1014; --card: #161a21; --ink: #f3f4f6; --ink-2: #cbd5e1; --ink-3: #94a3b8; --line: #262d3a; --brand: #7aa2ff; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 36px 20px 64px;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.75; font-size: 15px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+      background: linear-gradient(150deg, #3a4150, #111419);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .5);
+    }
+    .logo svg { width: 30px; height: 30px; }
+    h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+    .meta { color: var(--ink-3); font-size: 13px; margin: 2px 0 24px; }
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 24px 22px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(15, 23, 42, .35);
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 17px; margin: 26px 0 10px; }
+    h2:first-child { margin-top: 0; }
+    h3 { font-size: 15px; margin: 20px 0 8px; color: var(--ink); }
+    p { margin: 8px 0; color: var(--ink-2); }
+    ul { margin: 8px 0; padding-left: 20px; color: var(--ink-2); }
+    li { margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--ink-3); font-weight: 600; }
+    code { background: color-mix(in oklab, var(--ink) 7%, transparent); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .lang { color: var(--ink-3); font-size: 13px; margin: 32px 0 6px; letter-spacing: .08em; text-transform: uppercase; }
+    footer { color: var(--ink-3); font-size: 13px; text-align: center; margin-top: 28px; }
+    @media (max-width: 520px) { body { padding: 24px 14px 48px; } .card { padding: 18px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-width="5">
+          <path d="M18 24h20" stroke="#3c8dd8"/>
+          <path d="M18 32h28" stroke="#7467e6"/>
+          <path d="M18 40h15" stroke="#d4608c"/>
+        </svg>
+      </div>
+      <div>
+        <h1>闪记笔记（SnapMD）隐私政策</h1>
+        <div class="meta">生效日期：2026 年 12 月 25 日 · 更新日期：2026 年 12 月 25 日</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <p>本政策适用于 HarmonyOS 应用「闪记笔记」（包名 <code>com.cuillaui.snapmd</code>，英文名 SnapMD，以下简称「本应用」）。开发者：CuillaUI（个人开发者）。联系邮箱：<a href="mailto:649498886@qq.com">649498886@qq.com</a>。</p>
+      <p>本应用的设计原则是<b>数据只属于你</b>。</p>
+
+      <h2>一、我们不收集什么</h2>
+      <ul>
+        <li>没有账号体系，不需要手机号、邮箱或华为账号登录。</li>
+        <li>不包含任何统计、广告、推送或第三方 SDK。</li>
+        <li>不会把笔记上传到我们的服务器——我们没有服务器。</li>
+      </ul>
+
+      <h2>二、你的数据存在哪里</h2>
+      <table>
+        <thead><tr><th>数据</th><th>位置</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>笔记正文（.md）与附件（图片/视频）</td><td><code>/data/storage/el2/base/haps/entry/files/notebook</code></td><td>应用沙箱，仅本机可读</td></tr>
+          <tr><td>应用设置（同步地址、配对码、语言、主题）</td><td><code>files/settings.json</code> 与本地存储</td><td>仅用于应用自身功能</td></tr>
+          <tr><td>「最近删除」中的笔记</td><td><code>files/trash</code></td><td>用于误删恢复，可随时清空</td></tr>
+        </tbody>
+      </table>
+      <p>卸载本应用时，HarmonyOS 会一并删除上述沙箱数据。</p>
+
+      <h2>三、权限与用途</h2>
+      <table>
+        <thead><tr><th>权限</th><th>用途</th><th>是否可拒绝</th></tr></thead>
+        <tbody>
+          <tr><td><code>ohos.permission.INTERNET</code></td><td>与你自己电脑上的 SnapMD 桌面端在同一局域网内同步笔记</td><td>可拒绝，仅影响同步</td></tr>
+          <tr><td><code>ohos.permission.GET_NETWORK_INFO</code></td><td>判断是否处于同一 Wi-Fi，便于找到你的电脑</td><td>同上</td></tr>
+          <tr><td><code>ohos.permission.GET_WIFI_INFO</code></td><td>读取局域网信息用于设备发现（mDNS）</td><td>同上</td></tr>
+        </tbody>
+      </table>
+      <p>本应用不申请相机、麦克风、通讯录、位置、存储全盘读写等权限。选择图片/视频使用系统相册选择器，仅获得你主动选择的那一个文件的访问权。</p>
+
+      <h2>四、数据共享与传输</h2>
+      <ul>
+        <li>不向任何第三方出售、共享或转让你的数据。</li>
+        <li>局域网同步是设备到设备的直接连接：手机主动连接你指定的电脑 IP 与端口（默认 47821），数据只在你的两台设备之间传输，不经过任何中转服务器。</li>
+        <li>同步需两端手动开启；未开启时不会发起同步连接。</li>
+        <li>可在设置中关闭「自动同步」并清空电脑地址，完全停止同步。</li>
+      </ul>
+
+      <h2>五、你的权利</h2>
+      <ul>
+        <li><b>查看/导出</b>：笔记就是普通 <code>.md</code> 文件，可通过同步取回电脑或复制为纯文本。</li>
+        <li><b>删除</b>：应用内删除（进入「最近删除」可再次彻底删除或清空），或卸载应用删除全部数据。</li>
+        <li><b>撤回授权</b>：随时在系统设置中关闭网络权限，或关闭应用内同步开关。</li>
+      </ul>
+
+      <h2>六、儿童隐私</h2>
+      <p>本应用不面向 14 岁以下儿童单独提供服务，也不会有意收集儿童个人信息。</p>
+
+      <h2>七、政策变更</h2>
+      <p>如本政策发生重大变更，我们会在应用更新说明中提示，并更新本页面的「更新日期」。</p>
+
+      <h2>八、联系我们</h2>
+      <p>如对本政策有疑问，请联系：<a href="mailto:649498886@qq.com">649498886@qq.com</a>。</p>
+    </div>
+
+    <div class="lang">English</div>
+    <div class="card">
+      <h2>SnapMD Privacy Policy</h2>
+      <p><b>Effective date:</b> December 25, 2026 · <b>Developer:</b> CuillaUI · <b>Contact:</b> <a href="mailto:649498886@qq.com">649498886@qq.com</a></p>
+      <p>SnapMD (<code>com.cuillaui.snapmd</code>) is a local-first Markdown notebook. We do not run any server.</p>
+      <ul>
+        <li><b>No account</b> is required. <b>No analytics, ads, or third-party SDKs</b> are included.</li>
+        <li><b>Your notes never leave your devices.</b> Notes (<code>.md</code>) and attachments stay in the app sandbox (<code>files/notebook</code>); settings stay in <code>files/settings.json</code>.</li>
+        <li><b>Permissions:</b> <code>INTERNET</code>, <code>GET_NETWORK_INFO</code>, <code>GET_WIFI_INFO</code> are used <b>only</b> for optional LAN sync with your own PC (default port 47821). No camera, microphone, contacts, location, or broad storage permissions are requested. Media is picked via the system picker, granting access only to the file you select.</li>
+        <li><b>Sharing:</b> We never sell or share your data. Sync is device-to-device on your local network and is disabled unless you enable it on both ends.</li>
+        <li><b>Your rights:</b> export notes as plain Markdown, delete notes (Recently deleted → delete permanently), or uninstall the app to remove all data.</li>
+        <li><b>Changes:</b> Material changes will be noted in release notes and reflected in the date above.</li>
+      </ul>
+    </div>
+
+    <footer>© 2026 CuillaUI · 闪记笔记 / SnapMD</footer>
+  </div>
+</body>
+</html>
